@@ -1,0 +1,118 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- PÁGINAS PRINCIPAIS -->
+
+    <url>
+        <loc>https://resultamath.com.br/</loc>
+        <priority>1.0</priority>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/inicio.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/minutada.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/resultalabs.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/loja.html</loc>
+        <priority>0.9</priority>
+    </url>
+
+
+    <!-- ÁREAS DA PLATAFORMA -->
+
+    <url>
+        <loc>https://resultamath.com.br/biblioteca.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/exercicios.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/resolucoes.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/simulados.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/flashcards.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/plano.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/desempenho.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/comunidade.html</loc>
+    </url>
+
+
+    <!-- JOGOS DO RESULTALABS -->
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/desafio-relampago.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/memoria-matematica.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/sequencias.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/fracoes.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/caca-primos.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/batalha-coordenadas.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/desafio-equacoes.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/missao-porcentagem.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/laboratorio-probabilidade.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/mestre-geometria.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/mestre-divisibilidade.html</loc>
+    </url>
+
+    <url>
+        <loc>https://resultamath.com.br/jogos/corrida-tabuada.html</loc>
+    </url>
+
+</urlset>
