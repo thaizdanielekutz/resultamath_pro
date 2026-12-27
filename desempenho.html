@@ -4,17 +4,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Meu desempenho | Resultamath</title>
+<title>Meu desempenho | ResultaMath</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
+
+<style>
+.desempenho-hero {
+    margin: 18px 0 24px;
+}
+
+.desempenho-hero h1 {
+    margin: 8px 0;
+}
+
+.desempenho-geral {
+    border-left: 4px solid #069eda;
+    margin-bottom: 18px;
+}
+
+.desempenho-destaque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.desempenho-percentual {
+    font-size: 32px;
+    font-weight: 800;
+    color: #069eda;
+    white-space: nowrap;
+}
+
+.desempenho-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+    margin: 18px 0 26px;
+}
+
+.desempenho-indicadores .repo {
+    min-width: 0;
+}
+
+.desempenho-numero {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 8px 0 3px;
+    color: #069eda;
+}
+
+.desempenho-secao {
+    margin: 28px 0 15px;
+}
+
+.desempenho-modulo {
+    margin-bottom: 14px;
+}
+
+.desempenho-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.desempenho-topo h3 {
+    margin: 9px 0;
+    line-height: 1.4;
+}
+
+.desempenho-barra {
+    height: 9px;
+    background: var(--linha,#e5e7eb);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0 10px;
+}
+
+.desempenho-barra > div {
+    height: 100%;
+    background: #069eda;
+    border-radius: 20px;
+    transition: width .3s ease;
+}
+
+.desempenho-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.desempenho-status {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.desempenho-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+@media(max-width:700px) {
+    .desempenho-indicadores {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .desempenho-numero {
+        font-size: 23px;
+    }
+
+    .desempenho-percentual {
+        font-size: 27px;
+    }
+
+    .desempenho-acoes {
+        flex-direction: column;
+    }
+
+    .desempenho-acoes .btn,
+    .desempenho-modulo .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <script src="dados.js"></script>
 <script src="app.js"></script>
 
 <script>
-
 (function() {
 
     const m = pagina('desempenho');
@@ -22,43 +150,24 @@
     if (!m) return;
 
     const questoes = typeof QUESTOES !== 'undefined' ? QUESTOES : [];
-    const respostas = S.resp || {};
+    const respostas = (typeof S !== 'undefined' && S.resp) ? S.resp : {};
 
     const modulos = [...new Set(questoes.map(q => q.modulo))];
 
     let totalRespondidas = 0;
     let totalAcertos = 0;
+    let totalErros = 0;
 
-    function percentual(a, b) {
-        return b ? Math.round((a / b) * 100) : 0;
+    function percentual(a,b) {
+        return b ? Math.round((a/b)*100) : 0;
     }
 
-    function progresso(valor) {
-        return `
-            <div style="
-                width:100%;
-                height:9px;
-                background:var(--linha,#e5e7eb);
-                border-radius:20px;
-                overflow:hidden;
-                margin:10px 0;
-            ">
-                <div style="
-                    width:${valor}%;
-                    height:100%;
-                    background:#069eda;
-                    border-radius:20px;
-                "></div>
-            </div>
-        `;
-    }
-
-    const cards = modulos.map(mod => {
+    const dados = modulos.map((mod,i) => {
 
         const lista = questoes.filter(q => q.modulo === mod);
 
         const respondidas = lista.filter(q =>
-            Object.prototype.hasOwnProperty.call(respostas, q.id)
+            Object.prototype.hasOwnProperty.call(respostas,q.id)
         );
 
         const acertos = respondidas.filter(q =>
@@ -72,136 +181,212 @@
             respondidas.length
         );
 
+        const conclusao = percentual(
+            respondidas.length,
+            lista.length
+        );
+
         totalRespondidas += respondidas.length;
         totalAcertos += acertos.length;
+        totalErros += erros;
 
-        return `
-            <section class="cartao">
+        return {
+            modulo: mod,
+            numero: i+1,
+            total: lista.length,
+            respondidas: respondidas.length,
+            acertos: acertos.length,
+            erros,
+            aproveitamento,
+            conclusao
+        };
 
-                <h2>${mod}</h2>
-
-                <div class="grade">
-
-                    <div class="stat-card">
-                        <span class="muted">Questões</span>
-                        <span class="num">${lista.length}</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <span class="muted">Respondidas</span>
-                        <span class="num">${respondidas.length}</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <span class="muted">Acertos</span>
-                        <span class="num">${acertos.length}</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <span class="muted">Erros</span>
-                        <span class="num">${erros}</span>
-                    </div>
-
-                </div>
-
-                <div class="linha" style="margin-top:18px">
-                    <span class="suave">Aproveitamento</span>
-                    <b>${aproveitamento}%</b>
-                </div>
-
-                ${progresso(aproveitamento)}
-
-                <p class="suave">
-                    ${respondidas.length} de ${lista.length} questões respondidas.
-                </p>
-
-                <a class="btn sec"
-                   href="exercicios.html?modulo=${encodeURIComponent(mod)}">
-                   Praticar este módulo →
-                </a>
-
-            </section>
-        `;
-
-    }).join('');
+    });
 
     const aproveitamentoGeral = percentual(
         totalAcertos,
         totalRespondidas
     );
 
+    const conclusaoGeral = percentual(
+        totalRespondidas,
+        questoes.length
+    );
+
     m.innerHTML = `
 
-        <div class="section-head">
+    <div class="desempenho-hero">
+        <span class="tag">ACOMPANHAMENTO E EVOLUÇÃO</span>
+        <h1>Meu desempenho</h1>
+        <p class="muted">
+            Acompanhe seus resultados, identifique seus pontos fortes
+            e descubra onde concentrar seus estudos.
+        </p>
+    </div>
+
+    <section class="repo desempenho-geral">
+
+        <div class="desempenho-destaque">
             <div>
-                <span class="tag">ACOMPANHAMENTO</span>
-                <h1 style="margin-top:8px">Meu desempenho</h1>
-                <p>Acompanhe sua evolução nos exercícios.</p>
+                <span class="tag">APROVEITAMENTO GERAL</span>
+                <h2 style="margin:10px 0 5px">
+                    Seu resultado
+                </h2>
+                <p class="muted">
+                    Baseado nas questões respondidas.
+                </p>
+            </div>
+
+            <div class="desempenho-percentual">
+                ${aproveitamentoGeral}%
             </div>
         </div>
 
-        <section class="cartao">
-
-            <h2>Desempenho geral</h2>
-
-            <div class="grade">
-
-                <div class="stat-card">
-                    <span class="muted">Questões cadastradas</span>
-                    <span class="num">${questoes.length}</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="muted">Respondidas</span>
-                    <span class="num">${totalRespondidas}</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="muted">Acertos</span>
-                    <span class="num">${totalAcertos}</span>
-                </div>
-
-                <div class="stat-card">
-                    <span class="muted">Erros</span>
-                    <span class="num">${totalRespondidas - totalAcertos}</span>
-                </div>
-
-            </div>
-
-            <div class="linha" style="margin-top:18px">
-                <span class="suave">Aproveitamento geral</span>
-                <b>${aproveitamentoGeral}%</b>
-            </div>
-
-            ${progresso(aproveitamentoGeral)}
-
-        </section>
-
-        <div class="section-head">
-            <div>
-                <h2>Desempenho por módulo</h2>
-                <p>Confira seus resultados em cada área.</p>
-            </div>
+        <div class="desempenho-barra">
+            <div style="width:${aproveitamentoGeral}%"></div>
         </div>
 
-        ${cards || `
-            <section class="cartao">
-                <h2>Nenhuma questão cadastrada</h2>
-                <p>Os resultados aparecerão aqui quando os exercícios forem adicionados.</p>
+        <p class="muted">
+            ${totalAcertos} acertos em ${totalRespondidas} questões respondidas.
+        </p>
+
+    </section>
+
+    <div class="desempenho-indicadores">
+
+        <div class="repo">
+            <span class="tag">QUESTÕES</span>
+            <div class="desempenho-numero">${questoes.length}</div>
+            <p class="muted">Cadastradas</p>
+        </div>
+
+        <div class="repo">
+            <span class="tag">RESPONDIDAS</span>
+            <div class="desempenho-numero">${totalRespondidas}</div>
+            <p class="muted">${conclusaoGeral}% do total</p>
+        </div>
+
+        <div class="repo">
+            <span class="tag">ACERTOS</span>
+            <div class="desempenho-numero">${totalAcertos}</div>
+            <p class="muted">Respostas corretas</p>
+        </div>
+
+        <div class="repo">
+            <span class="tag">ERROS</span>
+            <div class="desempenho-numero">${totalErros}</div>
+            <p class="muted">Para revisar</p>
+        </div>
+
+    </div>
+
+    <div class="desempenho-secao">
+        <span class="tag">ANÁLISE INDIVIDUAL</span>
+        <h2 style="margin:9px 0 5px">
+            Desempenho por módulo
+        </h2>
+        <p class="muted">
+            Confira seu aproveitamento e acompanhe sua evolução
+            em cada área da matemática.
+        </p>
+    </div>
+
+    ${
+        dados.length
+        ? dados.map(d => {
+
+            let status = 'AINDA NÃO INICIADO';
+            let classe = 'muted';
+
+            if(d.respondidas > 0) {
+                status = 'EM DESENVOLVIMENTO';
+            }
+
+            if(d.respondidas === d.total && d.total > 0) {
+                status = 'QUESTÕES CONCLUÍDAS';
+            }
+
+            if(d.aproveitamento >= 80 && d.respondidas > 0) {
+                status = 'ÓTIMO APROVEITAMENTO';
+                classe = 'ok';
+            }
+
+            return `
+            <section class="repo desempenho-modulo">
+
+                <div class="desempenho-topo">
+                    <div>
+                        <span class="tag">MÓDULO ${d.numero}</span>
+                        <h3>
+                            ${d.modulo.replace(/^\\d+\\. /,'')}
+                        </h3>
+                    </div>
+
+                    <strong style="font-size:20px;color:#069eda">
+                        ${d.aproveitamento}%
+                    </strong>
+                </div>
+
+                <div class="desempenho-barra">
+                    <div style="width:${d.aproveitamento}%"></div>
+                </div>
+
+                <div class="desempenho-detalhes muted">
+                    <span>${d.respondidas}/${d.total} respondidas</span>
+                    <span>${d.acertos} acertos</span>
+                    <span>${d.erros} erros</span>
+                </div>
+
+                <p class="desempenho-status ${classe}">
+                    ${status}
+                </p>
+
+                <a class="btn sec"
+                   href="exercicios.html?modulo=${encodeURIComponent(d.modulo)}">
+                    Praticar este módulo
+                </a>
+
             </section>
-        `}
+            `;
 
-        <div class="linha" style="justify-content:flex-start;flex-wrap:wrap">
+        }).join('')
+        : `
+        <section class="repo">
+            <h2>Nenhuma questão cadastrada</h2>
+            <p class="muted">
+                Seus resultados aparecerão aqui quando os exercícios
+                forem adicionados à plataforma.
+            </p>
+        </section>
+        `
+    }
 
-            <a class="btn sec" href="exercicios.html">
-                Voltar aos exercícios
+    <div class="repo" style="margin-top:25px;border-left:4px solid #069eda">
+
+        <span class="tag">PRÓXIMO PASSO</span>
+
+        <h2 style="margin:12px 0 8px">
+            Continue evoluindo
+        </h2>
+
+        <p class="muted">
+            Revise suas dificuldades e pratique novamente.
+            Cada questão é uma oportunidade de melhorar seu resultado.
+        </p>
+
+        <div class="desempenho-acoes">
+
+            <a class="btn" href="exercicios.html">
+                Fazer exercícios
             </a>
 
             <a class="btn sec" href="erros.html">
-                Caderno de erros
+                Acessar caderno de erros
             </a>
 
         </div>
+
+    </div>
 
     `;
 
