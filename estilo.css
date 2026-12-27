@@ -801,3 +801,46 @@ img, video, iframe, canvas, svg { max-width: 100%; }
   .flash-acoes, .acoes-fc { flex-direction: column; }
   .flash-acoes .btn, .acoes-fc button { width: 100%; }
 }
+
+
+/* ===== MENU LATERAL FIXO — SEM BARRA DE ROLAGEM VISÍVEL ===== */
+@media (min-width: 851px) {
+  .layout {
+    display: block;
+    min-height: 100vh;
+  }
+  .menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 258px;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior: contain;
+  }
+  .menu::-webkit-scrollbar {
+    display: none;
+    width: 0;
+  }
+  .conteudo {
+    width: calc(100% - 258px);
+    min-width: 0;
+    margin-left: 258px;
+  }
+}
+
+/* No celular, o menu continua como painel lateral que abre pelo botão. */
+@media (max-width: 850px) {
+  .layout { display: block; }
+  .menu {
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .menu::-webkit-scrollbar { display: none; width: 0; }
+  .conteudo { width: 100%; margin-left: 0; }
+}

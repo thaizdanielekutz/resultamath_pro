@@ -3,12 +3,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <title>Loja | ResultaMath</title>
 <meta name="description" content="Livros, cursos e materiais de matemática da ResultaMath.">
 
 <link rel="stylesheet" href="estilo.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
 
 
@@ -562,6 +565,59 @@ a {
         flex-direction: column;
     }
 }
+
+
+/* IDENTIDADE VISUAL RESULTAMATH + RESPONSIVIDADE */
+:root {
+    --azul: #069eda;
+    --azul-escuro: #087eae;
+    --preto: #172b3a;
+    --cinza: #71808d;
+    --fundo: #f5f8fa;
+    --borda: #e5edf2;
+}
+body {
+    font-family: 'Figtree', Arial, sans-serif;
+    color: #172b3a;
+}
+h1, h2, h3 {
+    font-family: 'Sora', 'Figtree', Arial, sans-serif;
+}
+.nav { background: #102c40; }
+.hero { background: #102c40; }
+.hero-tag, .secao-tag { color: #069eda; }
+.produto, .faixa-imagem, .chamada {
+    border-radius: 14px;
+}
+button, input, a { -webkit-tap-highlight-color: transparent; }
+img, video, iframe { max-width: 100%; }
+html, body { max-width: 100%; overflow-x: hidden; }
+@media (max-width: 850px) {
+    .nav-cont { width: calc(100% - 32px); gap: 12px; }
+    .btn-plataforma { padding: 10px 13px; white-space: nowrap; }
+    .links { display: none; }
+    .hero-decoracao { right: -25px; opacity: .45; }
+}
+@media (max-width: 600px) {
+    .nav-cont { min-height: 62px; }
+    .logo { font-size: 18px; }
+    .hero { padding: 54px 18px 58px; }
+    .hero h1 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -1.4px; }
+    .hero p { font-size: 14px; }
+    .container { width: calc(100% - 32px); }
+    .faixa { grid-template-columns: 1fr; gap: 16px; }
+    .vitrine { padding: 44px 0 28px; }
+    .cabecalho-secao { display: block; }
+    .controles { align-items: stretch; flex-direction: column; }
+    .filtros { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; }
+    .filtro { flex: 0 0 auto; min-height: 42px; }
+    .busca { width: 100%; }
+    .produtos-grid { grid-template-columns: 1fr; }
+    .produto-imagem { height: 230px; }
+    .chamada { padding: 26px 20px; align-items: flex-start; flex-direction: column; }
+    .footer { padding-left: 18px; padding-right: 18px; }
+}
+
 </style>
 </head>
 
