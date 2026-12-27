@@ -1033,6 +1033,114 @@ QUESTAO('10. Estatística e probabilidade',
 ['20%', '25%', '30%', '35%', '40%'], 2,
 'Calculamos a razão entre os que preferem a manhã e o total: 60/200 = 0,3. Convertendo para porcentagem: 0,3 × 100 = 30%.');
 
+/* =====================================================
+   11. FUNÇÕES E GRÁFICOS
+   ===================================================== */
+
+QUESTAO('11. Funções e gráficos',
+'Uma função é definida por f(x) = 3x - 2. Qual é o valor de f(4)?',
+['8', '10', '12', '14', '16'], 1,
+'Substituímos x por 4: f(4) = 3 × 4 - 2 = 12 - 2 = 10. Portanto, f(4) = 10.');
+
+QUESTAO('11. Funções e gráficos',
+'Considere a função f(x) = 2x - 8. Para qual valor de x temos f(x) = 0?',
+['2', '3', '4', '5', '6'], 2,
+'Para encontrar a raiz, fazemos f(x) = 0: 2x - 8 = 0. Logo, 2x = 8 e x = 4.');
+
+QUESTAO('11. Funções e gráficos',
+'Na função afim f(x) = -2x + 5, qual é o coeficiente angular?',
+['-2', '2', '5', '-5', '0'], 0,
+'Uma função afim possui a forma f(x) = ax + b. O coeficiente angular é o número que acompanha x. Portanto, a = -2.');
+
+QUESTAO('11. Funções e gráficos',
+'Uma função é representada por f(x) = x + 3. Qual é o valor de f(5)?',
+['5', '6', '7', '8', '9'], 3,
+'Substituímos x por 5: f(5) = 5 + 3 = 8.');
+
+QUESTAO('11. Funções e gráficos',
+'A função f(x) = 4x - 7 intercepta o eixo y em qual ponto?',
+['(0, 4)', '(0, -7)', '(4, 0)', '(-7, 0)', '(0, 7)'], 1,
+'O gráfico intercepta o eixo y quando x = 0. Assim, f(0) = 4 × 0 - 7 = -7. O ponto é (0, -7).');
+
+QUESTAO('11. Funções e gráficos',
+'Uma função linear é dada por f(x) = 5x. Se x aumentar de 2 para 6, quanto aumentará o valor de f(x)?',
+['10', '15', '20', '25', '30'], 2,
+'Calculamos os dois valores: f(2) = 5 × 2 = 10 e f(6) = 5 × 6 = 30. A variação é 30 - 10 = 20.');
+
+QUESTAO('11. Funções e gráficos',
+'Qual é o vértice da parábola definida por f(x) = x² - 6x + 5, considerando apenas a coordenada x do vértice?',
+['1', '2', '3', '5', '6'], 2,
+'Para encontrar a coordenada x do vértice, usamos xᵥ = -b/(2a). Como a = 1 e b = -6, temos xᵥ = -(-6)/(2 × 1) = 6/2 = 3.');
+
+QUESTAO('11. Funções e gráficos',
+'Quais são as raízes da função f(x) = x² - 9?',
+['0 e 9', '-9 e 9', '-3 e 3', '3 e 9', '-3 e 9'], 2,
+'Para encontrar as raízes, fazemos x² - 9 = 0. Então x² = 9. Extraindo a raiz, encontramos x = 3 ou x = -3.');
+
+QUESTAO('11. Funções e gráficos',
+'Uma função quadrática possui coeficiente a = -2. O que podemos afirmar sobre a concavidade de seu gráfico?',
+['Voltada para cima', 'Voltada para baixo', 'É uma reta', 'É sempre horizontal', 'Não possui gráfico'], 1,
+'Na função quadrática f(x) = ax² + bx + c, quando a é positivo, a parábola tem concavidade para cima. Quando a é negativo, como neste caso, a concavidade é voltada para baixo.');
+
+QUESTAO('11. Funções e gráficos',
+'Uma empresa representa seu lucro por L(x) = 10x - 200, em que x é a quantidade de produtos vendidos. Quantos produtos precisam ser vendidos para que o lucro seja zero?',
+['10', '15', '20', '25', '30'], 2,
+'Para encontrar o ponto em que o lucro é zero, fazemos 10x - 200 = 0. Assim, 10x = 200 e x = 20. A empresa precisa vender 20 produtos.');
+
+
+/* =====================================================
+   12. ANÁLISE COMBINATÓRIA
+   ===================================================== */
+
+QUESTAO('12. Análise combinatória',
+'Uma pessoa possui 3 camisetas e 2 calças diferentes. De quantas maneiras ela pode escolher uma camiseta e uma calça para montar um conjunto?',
+['5', '6', '8', '9', '12'], 1,
+'Pelo princípio fundamental da contagem, multiplicamos as possibilidades: 3 camisetas × 2 calças = 6 conjuntos diferentes.');
+
+QUESTAO('12. Análise combinatória',
+'Uma senha é formada por 3 algarismos, de 0 a 9, permitindo repetição. Quantas senhas diferentes podem ser formadas?',
+['100', '300', '500', '900', '1.000'], 4,
+'Cada posição possui 10 possibilidades, pois podemos usar os algarismos de 0 a 9. Como a repetição é permitida, temos 10 × 10 × 10 = 1.000 senhas.');
+
+QUESTAO('12. Análise combinatória',
+'De quantas maneiras diferentes 5 livros distintos podem ser organizados em uma prateleira, utilizando todos eles?',
+['25', '60', '100', '120', '150'], 3,
+'Como todos os 5 livros serão organizados e a ordem importa, calculamos a permutação de 5 elementos: 5! = 5 × 4 × 3 × 2 × 1 = 120 maneiras.');
+
+QUESTAO('12. Análise combinatória',
+'Uma turma possui 5 estudantes. De quantas maneiras podemos escolher 2 estudantes para representar a turma, sem considerar a ordem da escolha?',
+['5', '8', '10', '15', '20'], 2,
+'Como a ordem não importa, utilizamos combinação: C(5,2) = 5!/(2! × 3!) = (5 × 4)/2 = 10 maneiras.');
+
+QUESTAO('12. Análise combinatória',
+'Em uma competição com 6 participantes, de quantas maneiras diferentes podem ser distribuídas as medalhas de ouro, prata e bronze?',
+['20', '60', '90', '120', '180'], 3,
+'As posições são diferentes, portanto a ordem importa. Calculamos o arranjo de 6 elementos tomados 3 a 3: 6 × 5 × 4 = 120 maneiras.');
+
+QUESTAO('12. Análise combinatória',
+'Quatro pessoas distintas vão se sentar em uma fila com quatro lugares. De quantas maneiras diferentes elas podem se organizar?',
+['12', '16', '20', '24', '36'], 3,
+'Como todas as pessoas ocuparão os lugares e a ordem importa, calculamos 4! = 4 × 3 × 2 × 1 = 24 maneiras.');
+
+QUESTAO('12. Análise combinatória',
+'Uma comissão de 3 pessoas será escolhida entre 8 candidatos. Quantas comissões diferentes podem ser formadas, sem considerar cargos ou ordem?',
+['24', '36', '48', '56', '64'], 3,
+'Como a ordem não importa, utilizamos combinação: C(8,3) = 8!/(3! × 5!) = (8 × 7 × 6)/(3 × 2 × 1) = 56 comissões.');
+
+QUESTAO('12. Análise combinatória',
+'Uma placa possui 2 letras diferentes, escolhidas entre 26 letras, seguidas de 2 algarismos que podem se repetir. Quantas placas diferentes podem ser formadas?',
+['65.000', '130.000', '260.000', '520.000', '676.000'], 2,
+'Para a primeira letra, temos 26 possibilidades. Para a segunda, 25, pois não pode repetir. Para cada algarismo, temos 10 possibilidades. Pelo princípio multiplicativo: 26 × 25 × 10 × 10 = 65.000. Resposta correta: alternativa A.', 0);
+
+QUESTAO('12. Análise combinatória',
+'Uma pessoa precisa escolher 1 entrada entre 4 opções, 1 prato principal entre 3 opções e 1 sobremesa entre 2 opções. Quantas refeições diferentes podem ser montadas?',
+['9', '12', '18', '24', '36'], 3,
+'Pelo princípio fundamental da contagem, multiplicamos as possibilidades: 4 × 3 × 2 = 24 refeições diferentes.');
+
+QUESTAO('12. Análise combinatória',
+'Quantos anagramas diferentes podem ser formados com todas as letras da palavra AMOR, considerando que nenhuma letra se repete?',
+['12', '16', '20', '24', '36'], 3,
+'A palavra AMOR possui 4 letras distintas. O número de anagramas é a permutação das 4 letras: 4! = 4 × 3 × 2 × 1 = 24 anagramas.');
 
 
 
