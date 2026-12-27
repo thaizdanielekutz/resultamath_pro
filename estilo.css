@@ -701,3 +701,6 @@ main .grade .cartao h2,main .grade .cartao h3{color:var(--blue-dark)}
 .minutada-card,.playlist-card,.questao-item,.flash-area{border:1px solid #d5dce6!important;border-radius:8px!important}
 .playlist-card h3,.minutada-card h3{color:var(--blue-dark)}
 .repos>.cartao h2{font-size:1rem}
+
+/* sem busca: a barra do topo só aparece no celular */
+@media(min-width:851px){.topo{display:none}}
