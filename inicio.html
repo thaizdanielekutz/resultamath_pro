@@ -43,10 +43,10 @@ m.innerHTML=`<div id="commits"></div>
  let seq=0;const x=new Date();if(!at[iso(x)])x.setDate(x.getDate()-1);
  while(at[iso(x)]){seq++;x.setDate(x.getDate()-1)}
  const sec=document.createElement('section');sec.className='cartao';
- sec.innerHTML=`<h2>Seus commits de estudo</h2>
+ sec.innerHTML=`<h2>Seus diário de estudo</h2>
  <p class="suave">${total} atividades no último ano. Sequência atual: ${seq} ${seq===1?'dia':'dias'}.</p>
  <div class="commits">${quadros}</div>
- <p class="suave" id="dia" aria-live="polite">${at[iso(hoje)]?'Toque em um quadrado para ver o dia.':'Estude hoje para pintar o quadrado de hoje.'}</p>
+ <p class="suave" id="dia" aria-live="polite">${at[iso(hoje)]?'Toque em um quadrado para ver o dia.':'Estude e acompanhe seu progresso diariamente.'}</p>
  <div class="legenda">Menos ${[0,1,2,3,4].map(n=>`<i class="q n${n}"></i>`).join('')} Mais</div>`;
  document.getElementById('commits').append(sec);
  const g=sec.querySelector('.commits');g.scrollLeft=g.scrollWidth;
