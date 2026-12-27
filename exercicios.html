@@ -1,8 +1,277 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Exercícios | Resultamath</title><link rel="stylesheet" href="estilo.css"><link rel="icon" type="image/png" href="imagens/letra-r.png">
-<style>.questao>.opcao{margin:0;background:#fff;border-radius:8px!important;min-height:48px}.questao>.opcao:disabled{opacity:1}.questao>.certa{background:#effaf4!important;border-color:#1f9d6b!important}.questao>.errada{background:#fff4f4!important;border-color:#c34c4c!important}.questao h2{margin:8px 0}</style>
-</head><body><script src="dados.js"></script><script src="app.js"></script><script>
-const m=pagina('exercicios'),P=new URLSearchParams(location.search),mod=P.get('modulo'),qid=P.get('q'),L=QUESTOES.filter(q=>qid?q.id===qid:(!mod||q.modulo===mod)),mods=[...new Set(QUESTOES.map(q=>q.modulo))];let i=0;
-const filtro=`<label for="mf">Filtrar por módulo</label><select id="mf" onchange="location.search=this.value?'?modulo='+encodeURIComponent(this.value):''"><option value="">Todos os módulos</option>${mods.map(x=>`<option value="${x}"${x===mod?' selected':''}>${x}</option>`).join('')}</select>`;
-function mostra(){if(!L.length){m.innerHTML=`<h1>Exercícios</h1>${filtro}<div class="cartao"><h2>Conteúdo em preparação</h2><p>Ainda não há exercícios cadastrados para esta seleção.</p></div>`;return}const q=L[i];m.innerHTML=`<h1>Exercícios</h1><p class="muted">${q.modulo}</p>${filtro}<div class="repo questao"><div><a href="exercicios.html">Voltar aos módulos</a><span class="selo">Questão ${i+1} de ${L.length}</span></div><h2>${q.enunciado}</h2>${q.alts.map((a,j)=>`<button class="btn sec opcao" onclick="responde(${j})">${String.fromCharCode(65+j)}. ${a}</button>`).join('')}<div id="fb"></div></div>`}
-window.responde=j=>{const q=L[i],ok=j===q.certa,p=S.erros.indexOf(q.id);S.resp[q.id]=ok;if(ok&&p>-1)S.erros.splice(p,1);if(!ok&&p<0)S.erros.push(q.id);salvar();document.querySelectorAll('.opcao').forEach((b,k)=>{b.disabled=true;if(k===q.certa)b.classList.add('certa');else if(k===j)b.classList.add('errada')});const video=S.videosQuestoes[q.id]||q.videoResolucao||q.video||'';document.getElementById('fb').innerHTML=`<section class="cartao ${ok?'certa':'errada'}"><h3>${ok?'Resposta correta!':'Vamos entender o erro.'}</h3><p><b>Gabarito: ${q.alts[q.certa]}</b></p><p>${q.resolucao||'A resolução comentada será adicionada em breve.'}</p></section>`+(video?`<h3>Resolução em vídeo</h3>${player(video,'Resolução da questão')}`:'')+(i<L.length-1?'<p><button class="btn" onclick="i++;mostra()">Próxima questão →</button></p>':'<p><a class="btn" href="exercicios.html">Voltar aos módulos</a></p>')};if(!mod&&!qid){m.innerHTML=`<h1>Exercícios</h1><p>Escolha um módulo.</p><div class="repos">${mods.map(x=>{const l=QUESTOES.filter(q=>q.modulo===x),n=l.filter(q=>q.id in S.resp).length;return `<article class="repo"><div><a href="exercicios.html?modulo=${encodeURIComponent(x)}">${x}</a><span class="selo">${n===l.length?'Concluído':n?'Em andamento':'Novo'}</span></div><p>${l.length} questões</p><div style="justify-content:flex-start"><span><i class="ponto" style="background:${['#f1c40f','#e34c26','#6b3fa0','#069eda','#1f9d6b','#d6409f'][mods.indexOf(x)%6]}"></i>${n} respondidas</span></div></article>`}).join('')}</div>`}else mostra();
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exercícios | ResultaMath</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" type="image/png" href="imagens/letra-r.png">
+
+<style>
+.questao>.opcao {
+    margin: 0;
+    background: #fff;
+    border-radius: 8px!important;
+    min-height: 48px;
+}
+
+.questao>.opcao:disabled {
+    opacity: 1;
+}
+
+.questao>.certa {
+    background: #effaf4!important;
+    border-color: #1f9d6b!important;
+}
+
+.questao>.errada {
+    background: #fff4f4!important;
+    border-color: #c34c4c!important;
+}
+
+.questao h2 {
+    margin: 8px 0;
+}
+
+/* Espaçamento do filtro */
+#mf {
+    margin-bottom: 24px;
+}
+
+/* Espaçamento antes do card da questão */
+.questao {
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+
+<script>
+
+const m = pagina('exercicios'),
+P = new URLSearchParams(location.search),
+mod = P.get('modulo'),
+qid = P.get('q'),
+L = QUESTOES.filter(q =>
+    qid ? q.id === qid : (!mod || q.modulo === mod)
+),
+mods = [...new Set(QUESTOES.map(q => q.modulo))];
+
+let i = 0;
+
+const filtro = `
+    <label for="mf">Filtrar por módulo</label>
+
+    <select id="mf"
+        onchange="location.search=this.value?'?modulo='+encodeURIComponent(this.value):''">
+
+        <option value="">Todos os módulos</option>
+
+        ${mods.map(x => `
+            <option value="${x}" ${x === mod ? 'selected' : ''}>
+                ${x}
+            </option>
+        `).join('')}
+
+    </select>
+`;
+
+function mostra() {
+
+    if (!L.length) {
+        m.innerHTML = `
+            <h1>Exercícios</h1>
+
+            ${filtro}
+
+            <div class="cartao">
+                <h2>Conteúdo em preparação</h2>
+                <p>
+                    Ainda não há exercícios cadastrados para esta seleção.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    const q = L[i];
+
+    m.innerHTML = `
+        <h1>Exercícios</h1>
+
+        <p class="muted">${q.modulo}</p>
+
+        ${filtro}
+
+        <div class="repo questao">
+
+            <div>
+                <a href="exercicios.html">Voltar aos módulos</a>
+                <span class="selo">
+                    Questão ${i+1} de ${L.length}
+                </span>
+            </div>
+
+            <h2>${q.enunciado}</h2>
+
+            ${q.alts.map((a,j) => `
+                <button
+                    class="btn sec opcao"
+                    onclick="responde(${j})">
+                    ${String.fromCharCode(65+j)}. ${a}
+                </button>
+            `).join('')}
+
+            <div id="fb"></div>
+
+        </div>
+    `;
+}
+
+window.responde = j => {
+
+    const q = L[i],
+    ok = j === q.certa,
+    p = S.erros.indexOf(q.id);
+
+    S.resp[q.id] = ok;
+
+    if (ok && p > -1) {
+        S.erros.splice(p,1);
+    }
+
+    if (!ok && p < 0) {
+        S.erros.push(q.id);
+    }
+
+    salvar();
+
+    document.querySelectorAll('.opcao').forEach((b,k) => {
+        b.disabled = true;
+
+        if (k === q.certa) {
+            b.classList.add('certa');
+        } else if (k === j) {
+            b.classList.add('errada');
+        }
+    });
+
+    const video =
+        S.videosQuestoes[q.id] ||
+        q.videoResolucao ||
+        q.video ||
+        '';
+
+    document.getElementById('fb').innerHTML = `
+
+        <section class="cartao ${ok?'certa':'errada'}">
+
+            <h3>
+                ${ok ? 'Resposta correta!' : 'Vamos entender o erro.'}
+            </h3>
+
+            <p>
+                <b>Gabarito: ${q.alts[q.certa]}</b>
+            </p>
+
+            <p>
+                ${q.resolucao || 'A resolução comentada será adicionada em breve.'}
+            </p>
+
+        </section>
+
+    ` + (video ? `
+        <h3>Resolução em vídeo</h3>
+        ${player(video,'Resolução da questão')}
+    ` : '') + (
+
+        i < L.length-1
+        ? `
+            <p>
+                <button class="btn" onclick="i++;mostra()">
+                    Próxima questão →
+                </button>
+            </p>
+        `
+        : `
+            <p>
+                <a class="btn" href="exercicios.html">
+                    Voltar aos módulos
+                </a>
+            </p>
+        `
+    );
+};
+
+if (!mod && !qid) {
+
+    m.innerHTML = `
+
+        <h1>Exercícios</h1>
+
+        <p>Escolha um módulo.</p>
+
+        <div class="repos">
+
+            ${mods.map(x => {
+
+                const l = QUESTOES.filter(q => q.modulo === x);
+
+                const n = l.filter(q => q.id in S.resp).length;
+
+                return `
+                    <article class="repo">
+
+                        <div>
+                            <a href="exercicios.html?modulo=${encodeURIComponent(x)}">
+                                ${x}
+                            </a>
+
+                            <span class="selo">
+                                ${n === l.length
+                                    ? 'Concluído'
+                                    : n
+                                        ? 'Em andamento'
+                                        : 'Novo'}
+                            </span>
+                        </div>
+
+                        <p>${l.length} questões</p>
+
+                        <div style="justify-content:flex-start">
+
+                            <span>
+                                <i class="ponto" style="
+                                    background:${
+                                        ['#f1c40f','#e34c26','#6b3fa0','#069eda','#1f9d6b','#d6409f'][mods.indexOf(x)%6]
+                                    }">
+                                </i>
+
+                                ${n} respondidas
+                            </span>
+
+                        </div>
+
+                    </article>
+                `;
+
+            }).join('')}
+
+        </div>
+    `;
+
+} else {
+
+    mostra();
+
+}
+
+</script>
+
+</body>
+</html>
