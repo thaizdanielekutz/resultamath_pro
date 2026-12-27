@@ -85,94 +85,100 @@
     }
 }
 </style>
-</head>
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Caderno de erros | Resultamath</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="icon" type="image/png" href="imagens/letra-r.png">
+</head>
 <body>
+
 <script src="dados.js"></script>
 <script src="app.js"></script>
+
 <script>
-const m = pagina('comunidade');
+const m = pagina('erros');
+
+const L = S.erros
+  .map(id => QUESTOES.find(q => q.id === id))
+  .filter(Boolean);
 
 m.innerHTML = `
-<div class="comunidade-hero">
-    <span class="tag">CONEXÃO E APRENDIZADO</span>
-    <h1 style="margin-top:8px">Comunidade</h1>
+  <span class="tag">REVISÃO INTELIGENTE</span>
+
+  <h1 style="margin-top:8px">Caderno de erros</h1>
+
+  <p class="muted">
+    Use seus erros como guia para aprender e consolidar o conteúdo.
+  </p>
+
+  <div class="repo" style="margin-top:22px">
+    <div class="selo">REVISÃO</div>
+    <h2>Aprenda com seus erros</h2>
     <p class="muted">
-        Um espaço para compartilhar experiências, trocar conhecimentos
-        e evoluir junto com outros estudantes.
+      Aqui ficam registradas as questões que você respondeu incorretamente.
+      Revise a resolução e tente novamente para fortalecer seu aprendizado.
     </p>
-</div>
+  </div>
 
-<div class="repo comunidade-destaque">
-    <div>
-        <span class="selo">EM DESENVOLVIMENTO</span>
-        <h2 style="margin-top:12px">Uma nova experiência está chegando!</h2>
-    </div>
-    <p>
-        Estamos preparando um ambiente para aproximar estudantes,
-        compartilhar dúvidas e celebrar conquistas durante a jornada
-        de aprendizagem.
-    </p>
-    <p><b>Previsão de abertura: 05/04/2027.</b></p>
-</div>
+  ${
+    L.length
+      ? L.map(q => `
+        <div class="repo" style="margin-top:14px">
 
-<h2 style="margin:25px 0 14px">O que você encontrará aqui?</h2>
+          <span class="tag">${q.modulo || 'Questão'}</span>
 
-<div class="comunidade-grid">
+          <h2 style="margin-top:12px">${q.enunciado}</h2>
 
-    <article class="repo">
-        <div class="comunidade-icone">?</div>
-        <h3>Espaço para dúvidas</h3>
-        <p class="muted">
-            Compartilhe questões, dificuldades e aprenda com as
-            explicações de outros estudantes.
-        </p>
-        <span class="selo">Em breve</span>
-    </article>
+          <p>
+            <b class="ok">
+              Resposta correta: ${q.alts[q.certa]}
+            </b>
+          </p>
 
-    <article class="repo">
-        <div class="comunidade-icone">↗</div>
-        <h3>Conquistas e evolução</h3>
-        <p class="muted">
-            Compartilhe seus avanços, resultados e metas alcançadas
-            durante os estudos.
-        </p>
-        <span class="selo">Em breve</span>
-    </article>
+          ${
+            q.resolucao
+              ? `<p class="muted">${q.resolucao}</p>`
+              : ''
+          }
 
-    <article class="repo">
-        <div class="comunidade-icone">✦</div>
-        <h3>Troca de conhecimentos</h3>
-        <p class="muted">
-            Aprenda com diferentes estratégias e compartilhe maneiras
-            de resolver problemas matemáticos.
-        </p>
-        <span class="selo">Em breve</span>
-    </article>
+          ${
+            (S.videosQuestoes[q.id] || q.videoResolucao || q.video)
+              ? `
+                <h3>Resolução em vídeo</h3>
+                ${player(
+                  S.videosQuestoes[q.id] || q.videoResolucao || q.video,
+                  'Resolução da questão'
+                )}
+              `
+              : ''
+          }
 
-    <article class="repo">
-        <div class="comunidade-icone">∑</div>
-        <h3>Desafios matemáticos</h3>
-        <p class="muted">
-            Participe de desafios e atividades para testar seus
-            conhecimentos.
-        </p>
-        <span class="selo">Em breve</span>
-    </article>
+          <a class="btn sec" href="exercicios.html?q=${q.id}">
+            Refazer questão
+          </a>
 
-</div>
-
-<h2 style="margin:25px 0 14px">Continue sua jornada</h2>
-
-<div class="repo">
-    <h3>Seu próximo passo começa agora.</h3>
-    <p class="muted">
-        Enquanto a comunidade está sendo preparada, continue praticando
-        e desenvolvendo suas habilidades.
-    </p>
-    <a class="btn" href="exercicios.html">Explorar exercícios →</a>
-</div>
+        </div>
+      `).join('')
+      : `
+        <div class="repo destaque" style="margin-top:22px">
+          <div class="selo">TUDO CERTO</div>
+          <h2>Nenhum erro por aqui!</h2>
+          <p class="muted">
+            Questões respondidas incorretamente aparecerão nesta área.
+          </p>
+          <a class="btn" href="exercicios.html">
+            Fazer exercícios
+          </a>
+        </div>
+      `
+  }
 `;
 </script>
+
 </body>
 </html>
