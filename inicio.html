@@ -7,6 +7,12 @@
 <title>Painel | Resultamath</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
+<style>
+.commits{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:4px;overflow-x:auto;padding:6px 0}
+.q{display:inline-block;width:14px;height:14px;padding:0;border:0;border-radius:4px;background:#ebeef2;cursor:pointer}
+.n1{background:#bfe6f7}.n2{background:#6cc8ee}.n3{background:#069eda}.n4{background:#0b0d12}
+.legenda{display:flex;gap:4px;align-items:center;font-size:.8rem;margin-bottom:12px}
+</style>
 </head>
 <body>
 
@@ -20,77 +26,33 @@ f=AULAS.filter(a=>S.feitas[a.id]).length,
 r=Object.keys(S.resp),
 ok=r.filter(k=>S.resp[k]).length;
 
-m.innerHTML=`
-<div class="section-head">
-    <div>
-        <span class="tag">PAINEL DO ALUNO</span>
-        <h1 style="margin-top:8px">Olá${S.nome?', '+S.nome:''}. Vamos avançar?</h1>
-        <p>Seu espaço de aprendizagem, organizado para acompanhar cada conquista.</p>
-    </div>
-</div>
-
-${p?`
-<section class="cartao destaque">
-    <span class="tag">CONTINUE DE ONDE PAROU</span>
-    <h2 style="font-size:1.45rem;margin-top:12px">${p.titulo}</h2>
-    <p class="muted">${p.modulo}</p>
-    <a class="btn" href="aula.html?id=${p.id}">Continuar estudando →</a>
-</section>
-`:`
-<section class="cartao destaque">
-    <h2>Parabéns! Sua trilha está concluída.</h2>
-    <a class="btn" href="flashcards.html">Revisar conteúdos</a>
-</section>
-`}
-
-<div class="grade">
-    <div class="stat-card">
-        <span class="muted">Aulas concluídas</span>
-        <span class="num">${f}/${AULAS.length}</span>
-        <span class="muted">Da trilha completa</span>
-    </div>
-
-    <div class="stat-card">
-        <span class="muted">Taxa de acertos</span>
-        <span class="num">${r.length?pct(ok,r.length)+'%':'—'}</span>
-        <span class="muted">${r.length} questões respondidas</span>
-    </div>
-
-    <div class="stat-card">
-        <span class="muted">Para revisar</span>
-        <span class="num">${S.erros.length}</span>
-        <span class="muted">No caderno de erros</span>
-    </div>
-</div>
-
-<section class="cartao">
-    <div class="linha">
-        <h2>Progresso da trilha</h2>
-        <b>${pct(f,AULAS.length)}%</b>
-    </div>
-    ${barra(pct(f,AULAS.length))}
-    <p class="suave">${f} de ${AULAS.length} aulas concluídas</p>
-</section>
-
-<div class="grade">
-
-    <a class="cartao" href="biblioteca.html" style="text-decoration:none">
-        <h2>▤ Biblioteca</h2>
-        <p class="suave">Acesse seus conteúdos e resumos.</p>
-    </a>
-
-    <a class="cartao" href="exercicios.html" style="text-decoration:none">
-        <h2>✓ Exercícios</h2>
-        <p class="suave">Pratique e veja resoluções.</p>
-    </a>
-
-    <a class="cartao" href="simulados.html" style="text-decoration:none">
-        <h2>▣ Simulados</h2>
-        <p class="suave">Teste seus conhecimentos.</p>
-    </a>
-
-</div>
+const mods=modulos();
+m.innerHTML=`<div id="commits"></div>
+<h2 style="margin-top:28px">Acesso rápido</h2>
+<div class="repos">${[['biblioteca','Biblioteca','Aulas e resumos'],['exercicios','Exercícios','Pratique por módulo'],['resolucoes','Resoluções','Questões comentadas em vídeo'],['minutada','Matemática Minutada','Vídeos de um minuto'],['flashcards','Flashcards','Revisão rápida']].map(x=>`<article class="repo"><div><a href="${x[0]}.html">${x[1]}</a></div><p>${x[2]}</p></article>`).join('')}</div>
 `;
+
+/* ===== GRÁFICO DE ESTUDOS ===== */
+(function(){
+ const at=S.atividade||{},iso=d=>d.toLocaleDateString('sv'),hoje=new Date(),d=new Date();
+ d.setHours(12,0,0,0);d.setDate(d.getDate()-364-d.getDay());
+ let quadros='',total=0;
+ for(;iso(d)<=iso(hoje);d.setDate(d.getDate()+1)){
+  const n=at[iso(d)]||0,nivel=!n?0:n<3?1:n<6?2:n<10?3:4,txt=`${d.toLocaleDateString('pt-BR')}: ${n} ${n===1?'atividade':'atividades'}`;
+  total+=n;quadros+=`<button class="q n${nivel}" title="${txt}" aria-label="${txt}"></button>`;
+ }
+ let seq=0;const x=new Date();if(!at[iso(x)])x.setDate(x.getDate()-1);
+ while(at[iso(x)]){seq++;x.setDate(x.getDate()-1)}
+ const sec=document.createElement('section');sec.className='cartao';
+ sec.innerHTML=`<h2>Seus commits de estudo</h2>
+ <p class="suave">${total} atividades no último ano. Sequência atual: ${seq} ${seq===1?'dia':'dias'}.</p>
+ <div class="commits">${quadros}</div>
+ <p class="suave" id="dia" aria-live="polite">${at[iso(hoje)]?'Toque em um quadrado para ver o dia.':'Estude hoje para pintar o quadrado de hoje.'}</p>
+ <div class="legenda">Menos ${[0,1,2,3,4].map(n=>`<i class="q n${n}"></i>`).join('')} Mais</div>`;
+ document.getElementById('commits').append(sec);
+ const g=sec.querySelector('.commits');g.scrollLeft=g.scrollWidth;
+ g.onclick=e=>{if(e.target.title)sec.querySelector('#dia').textContent=e.target.title};
+})();
 </script>
 
 </body>

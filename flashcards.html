@@ -1,269 +1,109 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flashcards – ResultaMath</title>
-  <link rel="stylesheet" href="estilo.css">
-  <link rel="icon" type="image/png" href="imagens/letra-r.png">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards – ResultaMath</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" type="image/png" href="imagens/letra-r.png">
+<style>
+.fc{max-width:560px;margin:auto;text-align:center}
+.decks{text-align:left}
+.decks button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:18px 2px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.decks button:hover b{color:var(--blue-dark)}
+.decks small{color:var(--muted);white-space:nowrap}
+.fio{height:4px;background:var(--line);border-radius:9px;margin:14px 0 26px}
+.fio i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s}
+.palco{perspective:1200px}
+.giro{display:grid;width:100%;min-height:320px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);transform-style:preserve-3d;transition:transform .45s}
+.giro>span{grid-area:1/1;display:grid;place-content:center;padding:32px;border-radius:28px;background:#fff;box-shadow:0 18px 50px #102c4014;backface-visibility:hidden;font:700 1.45rem/1.5 Manrope,sans-serif;overflow-wrap:anywhere}
+.giro>.verso{transform:rotateY(180deg);background:var(--blue-soft)}
+.giro.virado{transform:rotateY(180deg)}
+.acoes-fc{display:flex;gap:12px;margin-top:22px}
+.acoes-fc button{flex:1;padding:15px}
+.quieto{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:12px}
+</style>
 </head>
 <body>
-
 <script src="dados.js"></script>
 <script src="app.js"></script>
-
 <script>
 const m = pagina('flashcards');
-
-let areaSelecionada = '';
-let secaoSelecionada = '';
-let fila = [];
-let indice = 0;
-let virou = false;
-let revisaoConcluida = 0;
-
 S.flashcardsConhecidos = S.flashcardsConhecidos || [];
+const sabe = c => S.flashcardsConhecidos.includes(c.id);
+const areas = [...new Set(FLASHCARDS.map(c => c.area))];
+let fila = [], total = 0, feitos = 0, atual = null;
 
-function areas() {
-  return [...new Set(FLASHCARDS.map(c => c.area))];
+function inicio() {
+    atual = null;
+    m.innerHTML = `<div class="fc"><h1>Flashcards</h1><p class="muted">Escolha um baralho.</p><div class="decks">
+    ${['Todos os cartões', ...areas].map((nome, i) => {
+        const lista = i ? FLASHCARDS.filter(c => c.area === nome) : FLASHCARDS;
+        return `<button data-i="${i}"><b>${nome}</b><small>${lista.filter(sabe).length} de ${lista.length}</small></button>`;
+    }).join('')}</div></div>`;
+    m.querySelectorAll('[data-i]').forEach(b => b.onclick = () => comecar(+b.dataset.i));
 }
 
-function secoes(area) {
-  return [...new Set(
-    FLASHCARDS
-      .filter(c => c.area === area)
-      .map(c => c.secao)
-  )];
+function comecar(i) {
+    const lista = i ? FLASHCARDS.filter(c => c.area === areas[i - 1]) : FLASHCARDS;
+    // os que o aluno ainda não sabe vêm primeiro
+    fila = [...lista].sort((a, b) => sabe(a) - sabe(b));
+    total = fila.length; feitos = 0;
+    proximo();
 }
 
-function filtrarCartoes() {
-  return FLASHCARDS.filter(c =>
-    (!areaSelecionada || c.area === areaSelecionada) &&
-    (!secaoSelecionada || c.secao === secaoSelecionada)
-  );
-}
-
-function iniciarRevisao() {
-  fila = filtrarCartoes();
-  indice = 0;
-  virou = false;
-  revisaoConcluida = 0;
-  mostrarCartao();
-}
-
-function atualizarSelecao() {
-  const area = document.getElementById('area').value;
-
-  areaSelecionada = area;
-  secaoSelecionada = '';
-
-  mostrarTelaInicial();
-}
-
-function selecionarSecao() {
-  secaoSelecionada = document.getElementById('secao').value;
-  mostrarTelaInicial();
-}
-
-function mostrarTelaInicial() {
-  const listaAreas = areas();
-  const listaSecoes = areaSelecionada ? secoes(areaSelecionada) : [];
-  const total = filtrarCartoes().length;
-
-  m.innerHTML = `
-    <div class="section-head">
-      <div>
-        <h1>Flashcards</h1>
-        <p>Revise os principais conceitos da matemática.</p>
-      </div>
-      <span class="tag">${FLASHCARDS.length} cartões cadastrados</span>
-    </div>
-
-    <div class="cartao">
-      <label for="area">1. Escolha uma área</label>
-
-      <select id="area" onchange="atualizarSelecao()">
-        <option value="">Todas as áreas</option>
-        ${listaAreas.map(a => `
-          <option value="${a}" ${a === areaSelecionada ? 'selected' : ''}>
-            ${a}
-          </option>
-        `).join('')}
-      </select>
-
-      <label for="secao">2. Escolha uma seção</label>
-
-      <select id="secao" onchange="selecionarSecao()"
-        ${areaSelecionada ? '' : 'disabled'}>
-        <option value="">Todas as seções</option>
-        ${listaSecoes.map(s => `
-          <option value="${s}" ${s === secaoSelecionada ? 'selected' : ''}>
-            ${s}
-          </option>
-        `).join('')}
-      </select>
-
-      <div class="flash-info">
-        <strong>${total}</strong>
-        <span>cartões disponíveis nesta seleção</span>
-      </div>
-
-      <button class="btn" onclick="iniciarRevisao()" ${total ? '' : 'disabled'}>
-        Começar revisão
-      </button>
-    </div>
-
-    <h2>Áreas de estudo</h2>
-
-    <div class="grade">
-      ${listaAreas.map(a => {
-        const quantidade = FLASHCARDS.filter(c => c.area === a).length;
-
-        return `
-          <button class="flash-area"
-            onclick="areaSelecionada=${JSON.stringify(a)};secaoSelecionada='';mostrarTelaInicial()">
-
-            <strong>${a}</strong>
-            <span>${quantidade} ${quantidade === 1 ? 'cartão' : 'cartões'}</span>
-          </button>
-        `;
-      }).join('')}
-    </div>
-  `;
-}
-
-function mostrarCartao() {
-  if (!fila.length || indice >= fila.length) {
-    finalizarRevisao();
-    return;
-  }
-
-  const cartao = fila[indice];
-  const percentual = Math.round((revisaoConcluida / fila.length) * 100);
-
-  m.innerHTML = `
-    <div class="section-head">
-      <div>
-        <h1>Revisão de flashcards</h1>
-        <p>${cartao.area} → ${cartao.secao}</p>
-      </div>
-
-      <button class="btn sec" onclick="mostrarTelaInicial()">
-        Sair da revisão
-      </button>
-    </div>
-
-    <div class="flash-progresso">
-      <div class="linha">
-        <span>Cartão ${indice + 1} de ${fila.length}</span>
-        <strong>${percentual}%</strong>
-      </div>
-      <div class="barra">
-        <i style="width:${percentual}%"></i>
-      </div>
-    </div>
-
-    <div class="cartao flash-estudo">
-      <span class="tag">${cartao.secao}</span>
-
-      <button class="carta" onclick="virarCartao()">
-        ${virou ? cartao.verso : cartao.frente}
-      </button>
-
-      <p class="suave">
-        ${virou ? 'Resposta' : 'Toque no cartão para revelar a resposta.'}
-      </p>
-
-      ${virou ? `
-        <div class="flash-acoes">
-          <button class="btn" onclick="marcarLembrei()">
-            ✓ Lembrei
-          </button>
-
-          <button class="btn sec" onclick="revisarNovamente()">
-            ↻ Revisar de novo
-          </button>
+function proximo() {
+    atual = fila[0];
+    if (!atual) {
+        m.innerHTML = `<div class="fc"><h1>Baralho concluído</h1><p>Você lembrou os ${total} cartões.</p><button class="btn" id="voltar">Escolher outro baralho</button></div>`;
+        document.getElementById('voltar').onclick = inicio;
+        return;
+    }
+    m.innerHTML = `<div class="fc">
+        <button class="quieto" id="sair">Sair</button>
+        <div class="fio" aria-label="${feitos} de ${total}"><i style="width:${pct(feitos, total)}%"></i></div>
+        <p class="muted">${atual.secao}</p>
+        <div class="palco"><button class="giro" id="carta" aria-live="polite">
+            <span>${atual.frente}</span><span class="verso" aria-hidden="true">${atual.verso}</span>
+        </button></div>
+        <div class="acoes-fc" id="acoes" style="visibility:hidden">
+            <button class="btn sec" id="nao">Ver de novo</button>
+            <button class="btn" id="sim">Lembrei</button>
         </div>
-      ` : ''}
-    </div>
-  `;
+        <p class="suave">Toque no cartão para virar</p>
+    </div>`;
+    document.getElementById('sair').onclick = inicio;
+    document.getElementById('carta').onclick = virar;
+    document.getElementById('sim').onclick = () => responder(true);
+    document.getElementById('nao').onclick = () => responder(false);
 }
 
-function virarCartao() {
-  virou = !virou;
-  mostrarCartao();
+function virar() {
+    const c = document.getElementById('carta'), v = c.classList.toggle('virado');
+    c.children[0].setAttribute('aria-hidden', v);
+    c.children[1].setAttribute('aria-hidden', !v);
+    document.getElementById('acoes').style.visibility = 'visible';
 }
 
-function marcarLembrei() {
-  const cartao = fila[indice];
-
-  if (!S.flashcardsConhecidos.includes(cartao.id)) {
-    S.flashcardsConhecidos.push(cartao.id);
-  }
-
-  salvar();
-
-  revisaoConcluida++;
-  avancar();
+function responder(lembrou) {
+    S.flashcardsConhecidos = S.flashcardsConhecidos.filter(id => id !== atual.id);
+    fila.shift();
+    if (lembrou) { S.flashcardsConhecidos.push(atual.id); feitos++; }
+    else fila.push(atual);
+    salvar();
+    proximo();
 }
 
-function revisarNovamente() {
-  const cartao = fila[indice];
+// teclado: espaço vira, seta esquerda = ver de novo, seta direita = lembrei
+document.addEventListener('keydown', e => {
+    if (!atual) return;
+    const virado = document.getElementById('carta').classList.contains('virado');
+    if (e.key === ' ') { e.preventDefault(); virar(); }
+    if (virado && e.key === 'ArrowRight') responder(true);
+    if (virado && e.key === 'ArrowLeft') responder(false);
+});
 
-  S.flashcardsConhecidos = S.flashcardsConhecidos.filter(
-    id => id !== cartao.id
-  );
-
-  salvar();
-
-  fila.push(cartao);
-  avancar();
-}
-
-function avancar() {
-  indice++;
-  virou = false;
-  mostrarCartao();
-}
-
-function finalizarRevisao() {
-  const total = fila.length;
-
-  m.innerHTML = `
-    <div class="cartao destaque flash-final">
-      <span class="tag">Revisão concluída</span>
-
-      <h1>Parabéns!</h1>
-
-      <p>Você terminou esta rodada de flashcards.</p>
-
-      <div class="grade">
-        <div class="stat-card">
-          <span class="num">${total}</span>
-          <span class="suave">Cartões na rodada</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="num">${revisaoConcluida}</span>
-          <span class="suave">Cartões lembrados</span>
-        </div>
-      </div>
-
-      <button class="btn" onclick="iniciarRevisao()">
-        Revisar novamente
-      </button>
-
-      <button class="btn sec" onclick="mostrarTelaInicial()">
-        Voltar às áreas
-      </button>
-    </div>
-  `;
-}
-
-mostrarTelaInicial();
+inicio();
 </script>
-
 </body>
 </html>

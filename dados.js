@@ -3613,10 +3613,10 @@ const RESUMOS = [
         <h2>5. Regras de sinais</h2>
         <table>
             <tr><th>Operação</th><th>Sinais</th><th>Resultado</th></tr>
-            <tr><td>Multiplicação</td><td>+ e +</td><td>+</td></tr>
-            <tr><td>Multiplicação</td><td>- e -</td><td>+</td></tr>
-            <tr><td>Multiplicação</td><td>+ e -</td><td>-</td></tr>
-            <tr><td>Multiplicação</td><td>- e +</td><td>-</td></tr>
+            <tr><td>Multiplicação</td><td>+ e +</td><td> = +</td></tr>
+            <tr><td>Multiplicação</td><td>- e -</td><td> = +</td></tr>
+            <tr><td>Multiplicação</td><td>+ e -</td><td> = -</td></tr>
+            <tr><td>Multiplicação</td><td>- e +</td><td> = -</td></tr>
         </table>
         <p>Na divisão, a regra dos sinais é a mesma da multiplicação.</p>
 

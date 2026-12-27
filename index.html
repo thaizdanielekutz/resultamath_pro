@@ -13,10 +13,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="landing.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.65 Figtree,sans-serif;background:#fff;color:#0b0d12}
+h1,h2,h3{font-family:Sora,sans-serif;font-weight:600;line-height:1.18;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,5.5vw,4rem)}h2{font-size:clamp(1.6rem,3.4vw,2.5rem);margin-bottom:12px}
+h1 em,h2 em,mark{font-style:normal;font-weight:800;color:#05699a;background:none}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #069eda;outline-offset:3px}
+.nav,.landing-footer{background:#0b0d12;color:#fff}
+.nav-cont,.footer-inner{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(20px,calc((100% - 1100px)/2))}
+.logo{font:800 1.3rem Sora,sans-serif}
+.links,#contatos{display:flex;flex-wrap:wrap;gap:4px 20px}.links a,#contatos a{padding:8px 0}
+.hero,.section{padding:80px max(20px,calc((100% - 1100px)/2))}
+.hero,#resultalabs{background:#0b0d12;color:#fff}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero em,#resultalabs mark{color:#4cc3f2}
+.hero-copy>p{margin-top:18px;color:#c3cad5}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-note{margin-top:22px;font-size:.9rem;color:#c3cad5}.note-dot{color:#069eda}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;background:#069eda;color:#0b0d12;font-weight:700;border:2px solid #069eda}
+.btn.sec{background:none;color:inherit;border-color:currentColor}
+.hero-panel{background:#fff;color:#0b0d12;border-radius:24px;padding:28px}
+.panel-top,.panel-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.72rem;color:#55606e}
+.math-preview{padding:28px 0}.math-preview h2{font-size:2.2rem;margin:8px 0 18px}
+.math-line{display:inline-block;background:#069eda;padding:6px 12px;border-radius:8px;font-weight:700}
+.math-result{margin-top:14px;font:600 1.3rem/1.4 Sora,sans-serif}
+.eyebrow{display:block;font-size:.8rem;font-weight:700;margin-bottom:10px}.eyebrow:before{content:"× "}
+.section-heading{max-width:700px;margin-bottom:34px}
+.feature-grid,.steps-grid,.minutada-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 36px}
+.feature,.steps-grid article{border-top:1px solid #dfe4ec;padding-top:20px}
+#resultalabs .feature{border-color:#2a303c}
+.feature-icon{font-size:1.3rem;color:#069eda;margin-bottom:8px}
+.steps-grid b{font:800 1.6rem Sora,sans-serif}
+.minutada-section,#como{background:#069eda}
+.minutada-section mark,#como mark{background:#0b0d12;color:#fff;border-radius:6px;padding:0 .2em}
+.minutada-section .btn{background:#0b0d12;border-color:#0b0d12;color:#fff}
+.minutada-grupo-header{display:flex;justify-content:space-between;margin-bottom:14px}
+.minutada-grid{gap:12px}
+.minutada-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:16px}
+.minutada-card span:nth-child(2){flex:1}.minutada-card small{display:block;color:#55606e}
+.ver-categoria{display:inline-block;margin-top:16px;font-weight:700;text-decoration:underline}
+.center-action{margin-top:36px}
+.about-section{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero,.section{padding-top:50px;padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.feature,.steps-grid article,#resultalabs .feature{border:1px solid #d5dce6;border-radius:8px;padding:22px}
+#resultalabs .feature{border-color:#303846}.feature h3{color:#05699a}#resultalabs .feature h3{color:#4cc3f2}
+.minutada-card{border-radius:8px}
+</style>
 </head>
 
 <body>
@@ -134,7 +180,7 @@
 
         <span class="eyebrow">SEU AMBIENTE DE ESTUDOS</span>
 
-        <h2>Uma plataforma feita para sua evolução.</h2>
+        <h2>Uma plataforma feita para sua <mark>evolução</mark>.</h2>
 
         <p>
             Do primeiro contato com o conteúdo até a revisão
@@ -222,7 +268,7 @@
             VÍDEOS CURTOS · 1 MINUTO
         </span>
 
-        <h2>Matemática Minutada</h2>
+        <h2>Matemática <mark>Minutada</mark></h2>
 
         <p>
             Um conceito por vez, sem enrolação.
@@ -258,7 +304,7 @@
             EXPERIMENTE A MATEMÁTICA
         </span>
 
-        <h2>Bem-vindo ao ResultaLabs.</h2>
+        <h2>Bem-vindo ao <mark>ResultaLabs</mark>.</h2>
 
         <p>
             Aqui a matemática ganha movimento.
@@ -330,7 +376,7 @@
             APRENDA MAIS E VÁ ALÉM
         </span>
 
-        <h2>Materiais para sua evolução.</h2>
+        <h2>Materiais para sua <mark>evolução</mark>.</h2>
 
         <p>
             Livros, cursos e materiais desenvolvidos
@@ -399,7 +445,7 @@
 
         <span class="eyebrow">SIMPLES E ORGANIZADO</span>
 
-        <h2>Estude com direção.</h2>
+        <h2>Estude com <mark>direção</mark>.</h2>
 
     </div>
 

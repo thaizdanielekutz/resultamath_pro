@@ -31,7 +31,17 @@ S.videosQuestoes=S.videosQuestoes||{};
 S.videosMinutados=S.videosMinutados||{};
 S.videosResolucoes=S.videosResolucoes||{};
 
+function registrar(){
+ const pg=location.pathname.split('/').pop().replace('.html','');
+ const tipo={exercicios:'Exercício respondido',aula:'Aula atualizada',flashcards:'Flashcard revisado',simulados:'Simulado',jornada:'Treino na jornada'}[pg];
+ if(!tipo)return;
+ const d=new Date().toLocaleDateString('sv');
+ S.atividade=S.atividade||{};S.atividade[d]=(S.atividade[d]||0)+1;
+ S.log=[{d,tipo},...(S.log||[])].slice(0,30);
+}
+
 function salvar(){
+ registrar();
  try{localStorage.setItem('resultamath',JSON.stringify(S))}
  catch(e){alert('Não foi possível salvar neste navegador. Exporte um backup e tente novamente.')}
 }
@@ -92,6 +102,17 @@ function player(url,title){
 }
 
 function pagina(ativo){
- document.body.innerHTML=`<div class="layout"><nav class="menu" id="menu"><a class="logo" href="inicio.html">Resultamath</a><div class="nav-label">Sua plataforma</div>${ITENS.map(i=>`<a href="${i[0]}.html"${i[0]===ativo?' class="ativo" aria-current="page"':''}><span>${i[1]}</span>${i[2]}</a>`).join('')}<a href="index.html" class="voltar">← Página institucional</a></nav><div class="conteudo"><header class="topo"><a class="logo" href="inicio.html">Resultamath</a><button class="btn sec" onclick="document.getElementById('menu').classList.toggle('aberto')">☰ Menu</button></header><main id="main"></main></div></div>`;
+ const grupos=[['Aprender',['inicio','biblioteca','minutada','resolucoes']],['Praticar',['exercicios','simulados','flashcards','erros']],['Acompanhar',['plano','desempenho','comunidade','configuracoes']]];
+ const link=(id,rotulo)=>{const i=ITENS.find(x=>x[0]===id);return `<a href="${id}.html"${id===ativo?' class="ativo" aria-current="page"':''}><span aria-hidden="true">${i[1]}</span>${rotulo||i[2]}</a>`};
+ const menu=grupos.map(g=>`<div class="nav-label">${g[0]}</div>${g[1].map(id=>link(id)).join('')}`).join('');
+ document.body.innerHTML=`<a class="pular" href="#main">Pular para o conteúdo</a><div class="layout"><nav class="menu" id="menu"><a class="logo" href="inicio.html">ResultaMath</a>${menu}<a href="index.html" class="voltar">← Página institucional</a></nav><div class="conteudo"><header class="topo"><a class="logo" href="inicio.html">ResultaMath</a></header><main id="main"></main></div></div><nav class="barra-movel">${link('inicio','Início')}${link('biblioteca','Aulas')}${link('exercicios','Praticar')}${link('desempenho','Progresso')}<button onclick="document.getElementById('menu').classList.toggle('aberto')"><span aria-hidden="true">☰</span>Menu</button></nav>`;
  return document.getElementById('main')
 }
+
+/* destaca a última palavra do título principal de cada tela */
+new MutationObserver(()=>{
+ const h=document.querySelector('#main h1');
+ if(!h||h.children.length)return;
+ const p=h.textContent.trim().split(' '),fim=p.pop(),m=document.createElement('mark');
+ m.textContent=fim;h.textContent=p.length?p.join(' ')+' ':'';h.appendChild(m);
+}).observe(document.documentElement,{childList:true,subtree:true});

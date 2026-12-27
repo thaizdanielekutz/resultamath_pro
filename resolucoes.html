@@ -466,5 +466,23 @@ renderizar();
 
 </script>
 
+<style>
+:root{--bg:#fff;--ink:#0b0d12;--muted:#55606e;--line:#d5dce6;--blue-dark:#05699a}
+body,.conteudo{background:#fff!important;color:#0b0d12}
+main h1,main h2,main p,main h1 mark{color:#0b0d12!important}
+main p,main small,.playlist-info{color:#55606e!important}
+main input{background:#fff!important;color:#0b0d12!important;border:1px solid #d5dce6!important}
+
+.playlists{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))!important;gap:16px!important}
+.playlist-card{position:relative;background:#fff!important;border:1px solid #d5dce6!important;border-radius:8px!important;color:#0b0d12!important;box-shadow:none!important;transform:none!important}
+.playlist-card:hover{border-color:#05699a!important}
+.playlist-card:after{content:"Playlist";position:absolute;top:18px;right:18px;border:1px solid #d5dce6;border-radius:99px;padding:1px 12px;font-size:.75rem;color:#55606e}
+.playlist-icone{display:none}
+.playlist-card h3{color:#05699a!important;font-size:1.05rem;padding-right:90px}
+.playlist-info:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#e34c26;margin-right:8px}
+.questao-item,.sem-video{background:#fff!important;border:1px solid #d5dce6!important;border-radius:8px!important;color:#0b0d12!important;box-shadow:none!important;transform:none!important}
+.questao-item.selecionada{border-color:#05699a!important}
+.questao-texto small{color:#55606e!important}
+</style>
 </body>
 </html>
