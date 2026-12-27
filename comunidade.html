@@ -1,18 +1,298 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comunidade – Resultamath</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comunidade | ResultaMath</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
+
+<style>
+.comunidade {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.comunidade-topo {
+    background: linear-gradient(120deg, #07131f, #102c40);
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.comunidade-topo .etiqueta {
+    color: #069eda;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.comunidade-topo h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 12px 0;
+}
+
+.comunidade-topo p {
+    color: #d4e1e9;
+    max-width: 650px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.comunidade-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 22px;
+    align-items: start;
+}
+
+.comunidade-card {
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #e8edf0);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.comunidade-card h2 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.comunidade-card p {
+    color: var(--muted, #666);
+    line-height: 1.6;
+}
+
+.comunidade-aviso {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.comunidade-icone {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #e8f7fc;
+    color: #069eda;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.comunidade-lista {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.comunidade-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px;
+    background: var(--soft, #f7f9fa);
+    border-radius: 11px;
+}
+
+.comunidade-item .simbolo {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #e8f7fc;
+    color: #069eda;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.comunidade-item strong {
+    display: block;
+    font-size: 14px;
+}
+
+.comunidade-item small {
+    color: var(--muted, #777);
+    font-size: 12px;
+}
+
+.comunidade-status {
+    display: inline-block;
+    background: #e8f7fc;
+    color: #087eaa;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.comunidade-botao {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 17px;
+    background: #069eda;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.comunidade-botao:hover {
+    background: #0789bd;
+}
+
+.comunidade-rodape {
+    text-align: center;
+    color: var(--muted, #777);
+    font-size: 12px;
+    padding: 15px;
+}
+
+@media(max-width: 760px) {
+    .comunidade-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comunidade-topo {
+        padding: 24px 20px;
+    }
+
+    .comunidade-card {
+        padding: 18px;
+    }
+}
+</style>
 </head>
+
 <body>
+
 <script src="dados.js"></script>
 <script src="app.js"></script>
+
 <script>
-const m=pagina('comunidade');
-m.innerHTML='<h1>Comunidade</h1><div class="cartao destaque"><h2>Em breve</h2><p>Essa área se encontra em desenvolvimento, previsão de abertura 05/04/2027.</p></div>';
+const m = pagina('comunidade');
+
+m.innerHTML = `
+<div class="comunidade">
+
+    <section class="comunidade-topo">
+        <span class="etiqueta">RESULTAMATH • CONEXÃO E APRENDIZADO</span>
+        <h1>Comunidade</h1>
+        <p>
+            Aprender matemática também é trocar experiências.
+            Um espaço para compartilhar dúvidas, conquistas e evoluir
+            junto com outros estudantes.
+        </p>
+    </section>
+
+    <div class="comunidade-grid">
+
+        <div>
+
+            <section class="comunidade-card">
+                <div class="comunidade-aviso">
+                    <div class="comunidade-icone">◎</div>
+                    <div>
+                        <span class="comunidade-status">EM DESENVOLVIMENTO</span>
+                        <h2>Um novo espaço está chegando</h2>
+                        <p>
+                            Estamos preparando um ambiente para aproximar
+                            estudantes, compartilhar conhecimentos e tornar
+                            a jornada de aprendizagem ainda mais completa.
+                        </p>
+                        <p>
+                            Previsão de abertura: <strong>05/04/2027</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="comunidade-card">
+                <h2>O que você encontrará aqui?</h2>
+                <p>
+                    A comunidade será organizada para incentivar a
+                    participação e a aprendizagem colaborativa.
+                </p>
+
+                <div class="comunidade-lista">
+
+                    <div class="comunidade-item">
+                        <div class="simbolo">?</div>
+                        <div>
+                            <strong>Espaço para dúvidas</strong>
+                            <small>Compartilhe questões e dificuldades.</small>
+                        </div>
+                    </div>
+
+                    <div class="comunidade-item">
+                        <div class="simbolo">↗</div>
+                        <div>
+                            <strong>Conquistas e evolução</strong>
+                            <small>Compartilhe seu progresso nos estudos.</small>
+                        </div>
+                    </div>
+
+                    <div class="comunidade-item">
+                        <div class="simbolo">✦</div>
+                        <div>
+                            <strong>Troca de conhecimentos</strong>
+                            <small>Aprenda e ensine com outros estudantes.</small>
+                        </div>
+                    </div>
+
+                    <div class="comunidade-item">
+                        <div class="simbolo">◎</div>
+                        <div>
+                            <strong>Desafios matemáticos</strong>
+                            <small>Participe de atividades e desafios.</small>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <aside>
+
+            <section class="comunidade-card">
+                <h2>Uma jornada em conjunto</h2>
+                <p>
+                    Cada exercício resolvido, cada dúvida esclarecida
+                    e cada avanço fazem parte da sua evolução.
+                </p>
+                <div class="comunidade-icone">∑</div>
+                <p><strong>Matemática com clareza, estratégia e resultado.</strong></p>
+            </section>
+
+            <section class="comunidade-card">
+                <h2>Enquanto isso...</h2>
+                <p>
+                    Continue avançando na plataforma e aproveite
+                    os recursos disponíveis para fortalecer sua aprendizagem.
+                </p>
+                <a class="comunidade-botao" href="exercicios.html">
+                    Explorar exercícios →
+                </a>
+            </section>
+
+        </aside>
+
+    </div>
+
+    <div class="comunidade-rodape">
+        ResultaMath • Aprender, compartilhar e evoluir.
+    </div>
+
+</div>
+`;
 </script>
+
 </body>
 </html>
