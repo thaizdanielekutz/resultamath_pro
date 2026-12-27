@@ -3,175 +3,88 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caderno de erros | ResultaMath</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
 
 <style>
-.erros-page {
-    max-width: 1100px;
-    margin: 0 auto;
+.erros-resumo {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 20px 0;
 }
 
-.erros-hero {
-    padding: 30px;
-    border-radius: 17px;
-    color: white;
-    background: linear-gradient(120deg, #07131f, #12344a);
-    margin-bottom: 25px;
-}
-
-.erros-hero .tag {
-    color: #42c5f1;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.erros-hero h1 {
-    font-size: clamp(25px, 4vw, 35px);
-    margin: 12px 0 8px;
-}
-
-.erros-hero p {
-    color: #d2e1e9;
-    max-width: 650px;
-    line-height: 1.7;
+.erros-resumo .repo {
     margin: 0;
 }
 
-.erros-resumo {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
-}
-
-.erros-indicador {
-    background: var(--card, #fff);
-    border: 1px solid var(--line, #e8edf0);
-    border-radius: 13px;
-    padding: 18px;
-}
-
-.erros-indicador small {
-    color: var(--muted, #777);
-    display: block;
-    margin-bottom: 8px;
-}
-
-.erros-indicador strong {
+.erros-numero {
     font-size: 25px;
-    color: var(--ink, #17212b);
-}
-
-.erros-lista {
-    display: grid;
-    gap: 17px;
+    font-weight: 800;
+    display: block;
+    margin-top: 8px;
 }
 
 .erro-card {
-    background: var(--card, #fff);
-    border: 1px solid var(--line, #e8edf0);
-    border-radius: 15px;
-    padding: 23px;
-}
-
-.erro-numero {
-    display: inline-block;
-    background: #e8f7fc;
-    color: #0788b9;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 800;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .erro-card h2 {
     font-size: 17px;
     line-height: 1.6;
-    margin: 0 0 18px;
+    margin: 10px 0 16px;
 }
 
-.erro-resposta {
+.erro-gabarito {
     background: #effaf4;
-    border: 1px solid #d6f0e0;
+    border: 1px solid #ccebd9;
     color: #187747;
-    border-radius: 10px;
-    padding: 13px 15px;
-    margin-bottom: 14px;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
     line-height: 1.6;
 }
 
-.erro-resolucao {
-    background: var(--soft, #f7f9fa);
-    border-radius: 10px;
-    padding: 15px;
-    margin: 14px 0;
+.erro-explicacao {
+    background: var(--soft,#f7f9fa);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
     line-height: 1.7;
 }
 
-.erro-resolucao h3 {
-    font-size: 14px;
+.erro-explicacao h3 {
     margin: 0 0 8px;
+    font-size: 15px;
 }
 
 .erro-acoes {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 17px;
+    gap: 9px;
+    margin-top: 15px;
 }
 
 .erro-vazio {
     text-align: center;
-    padding: 40px 22px;
+    padding: 30px 20px;
 }
 
-.erro-vazio-icone {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 17px;
-    border-radius: 18px;
-    display: grid;
-    place-items: center;
-    background: #e8f7fc;
+.erro-vazio .icone {
+    font-size: 34px;
     color: #069eda;
-    font-size: 30px;
+    margin-bottom: 10px;
 }
 
-.erro-vazio p {
-    color: var(--muted, #777);
-    line-height: 1.7;
-    max-width: 450px;
-    margin: 10px auto 20px;
-}
-
-@media(max-width: 650px) {
-    .erros-hero {
-        padding: 23px 19px;
-    }
-
+@media(max-width:600px) {
     .erros-resumo {
         gap: 8px;
     }
 
-    .erros-indicador {
-        padding: 13px 10px;
-    }
-
-    .erros-indicador strong {
-        font-size: 21px;
-    }
-
-    .erros-indicador small {
-        font-size: 11px;
-    }
-
-    .erro-card {
-        padding: 17px;
+    .erros-resumo .repo {
+        padding: 13px;
     }
 
     .erro-acoes .btn {
@@ -183,122 +96,105 @@
 </head>
 
 <body>
-
 <script src="dados.js"></script>
 <script src="app.js"></script>
-
 <script>
 const m = pagina('erros');
 
-const listaErros = (S.erros || [])
+const L = (S.erros || [])
     .map(id => QUESTOES.find(q => q.id === id))
     .filter(Boolean);
 
-const totalErros = listaErros.length;
+function renderErros() {
+    m.innerHTML = `
+    <span class="tag">REVISÃO INTELIGENTE</span>
+    <h1 style="margin-top:8px">Caderno de erros</h1>
+    <p class="muted">
+        Use seus erros como guia para aprender e consolidar o conteúdo.
+    </p>
 
-m.innerHTML = `
-<div class="erros-page">
+    <div class="erros-resumo">
+        <article class="repo">
+            <small class="muted">Questões registradas</small>
+            <strong class="erros-numero">${L.length}</strong>
+        </article>
 
-    <section class="erros-hero">
-        <span class="tag">REVISÃO INTELIGENTE</span>
-        <h1>Caderno de erros</h1>
-        <p>
-            Errar faz parte do aprendizado. Identifique suas dificuldades,
-            revise as resoluções e transforme cada erro em evolução.
-        </p>
-    </section>
-
-    <section class="erros-resumo">
-
-        <div class="erros-indicador">
-            <small>Questões registradas</small>
-            <strong>${totalErros}</strong>
-        </div>
-
-        <div class="erros-indicador">
-            <small>Revisão disponível</small>
-            <strong>${totalErros}</strong>
-        </div>
-
-        <div class="erros-indicador">
-            <small>Seu objetivo</small>
-            <strong>Aprender</strong>
-        </div>
-
-    </section>
-
-    <div class="erros-lista">
-
-        ${
-            totalErros
-            ? listaErros.map((q, i) => {
-                const resposta = q.alts && q.alts[q.certa];
-                const video = S.videosQuestoes?.[q.id] || q.videoResolucao || q.video;
-
-                return `
-                <article class="erro-card">
-
-                    <span class="erro-numero">
-                        QUESTÃO ${String(i + 1).padStart(2, '0')}
-                    </span>
-
-                    <h2>${q.enunciado}</h2>
-
-                    <div class="erro-resposta">
-                        <strong>✓ Resposta correta:</strong><br>
-                        ${resposta ?? 'Consulte a resolução abaixo.'}
-                    </div>
-
-                    ${
-                        q.resolucao
-                        ? `
-                        <div class="erro-resolucao">
-                            <h3>Resolução comentada</h3>
-                            <div>${q.resolucao}</div>
-                        </div>
-                        `
-                        : ''
-                    }
-
-                    ${
-                        video
-                        ? `
-                        <h3>Resolução em vídeo</h3>
-                        ${player(video, 'Resolução da questão')}
-                        `
-                        : ''
-                    }
-
-                    <div class="erro-acoes">
-                        <a class="btn sec" href="exercicios.html?q=${encodeURIComponent(q.id)}">
-                            ↻ Refazer questão
-                        </a>
-                    </div>
-
-                </article>
-                `;
-            }).join('')
-            : `
-            <section class="cartao erro-vazio">
-                <div class="erro-vazio-icone">✓</div>
-                <h2>Nenhum erro registrado!</h2>
-                <p>
-                    Seu caderno ainda está vazio. Quando você errar uma questão
-                    nos exercícios, ela aparecerá automaticamente aqui para
-                    que possa revisar e tentar novamente.
-                </p>
-                <a class="btn" href="exercicios.html">
-                    Começar a praticar →
-                </a>
-            </section>
-            `
-        }
-
+        <article class="repo">
+            <small class="muted">Questões para revisar</small>
+            <strong class="erros-numero">${L.length}</strong>
+        </article>
     </div>
 
-</div>
-`;
-</script>
+    <h2 style="margin:22px 0 14px">Suas questões</h2>
 
+    ${
+        L.length
+        ? L.map((q,i) => {
+            const resposta = q.alts?.[q.certa] ?? '';
+            const video = S.videosQuestoes?.[q.id] ||
+                          q.videoResolucao ||
+                          q.video ||
+                          '';
+
+            return `
+            <article class="repo erro-card">
+
+                <div>
+                    <span class="selo">
+                        Questão ${i+1}
+                    </span>
+                    ${q.modulo ? `<span class="muted">${q.modulo}</span>` : ''}
+                </div>
+
+                <h2>${q.enunciado}</h2>
+
+                <div class="erro-gabarito">
+                    <b>✓ Resposta correta:</b><br>
+                    ${resposta}
+                </div>
+
+                <div class="erro-explicacao">
+                    <h3>Resolução comentada</h3>
+                    <p>${q.resolucao || 'A resolução comentada será adicionada em breve.'}</p>
+                </div>
+
+                ${
+                    video
+                    ? `
+                    <h3 style="margin:16px 0 10px">Resolução em vídeo</h3>
+                    ${player(video,'Resolução da questão')}
+                    `
+                    : ''
+                }
+
+                <div class="erro-acoes">
+                    <a class="btn sec"
+                       href="exercicios.html?q=${encodeURIComponent(q.id)}">
+                        ↻ Refazer questão
+                    </a>
+                </div>
+
+            </article>
+            `;
+        }).join('')
+        : `
+        <article class="repo erro-vazio">
+            <div class="icone">✓</div>
+            <h2>Nenhum erro por aqui!</h2>
+            <p class="muted">
+                Questões respondidas incorretamente aparecerão nesta área.
+                Continue praticando para acompanhar sua evolução.
+            </p>
+            <a class="btn" href="exercicios.html">
+                Fazer exercícios →
+            </a>
+        </article>
+        `
+    }
+    `;
+}
+
+renderErros();
+</script>
 </body>
 </html>
