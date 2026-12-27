@@ -1970,6 +1970,43 @@ RESOLUCAO({
     video: 'iOONEjdUNAo'
 });
 
+/* IDESG 2026 */
+
+RESOLUCAO({
+    banca: 'IDESG 2026',
+    concurso: 'Concurso Prefeitura de Água Doce do Norte',
+    ano: 2026,
+    cargo: '',
+    assunto: 'Matemática',
+    enunciado: 'Questão 01 - IDESG 2026',
+    alternativas: [],
+    gabarito: '',
+    video: 'G6xTUxYll78'
+});
+
+RESOLUCAO({
+    banca: 'IDESG 2026',
+    concurso: 'Concurso Prefeitura de Água Doce do Norte',
+    ano: 2026,
+    cargo: '',
+    assunto: 'Matemática',
+    enunciado: 'Questão 02 - IDESG 2026',
+    alternativas: [],
+    gabarito: '',
+    video: '4K3rdQSYYyo'
+});
+
+RESOLUCAO({
+    banca: 'IDESG 2026',
+    concurso: 'Concurso Prefeitura de Água Doce do Norte',
+    ano: 2026,
+    cargo: '',
+    assunto: 'Matemática',
+    enunciado: 'Questão 03 - IDESG 2026',
+    alternativas: [],
+    gabarito: '',
+    video: 'UsxvmnGOo2c'
+});
 
 
 /* ===== FLASHCARDS ORGANIZADOS POR ÁREA E SEÇÃO ===== */
