@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Painel | Resultamath</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
@@ -43,10 +44,10 @@ m.innerHTML=`<div id="commits"></div>
  let seq=0;const x=new Date();if(!at[iso(x)])x.setDate(x.getDate()-1);
  while(at[iso(x)]){seq++;x.setDate(x.getDate()-1)}
  const sec=document.createElement('section');sec.className='cartao';
- sec.innerHTML=`<h2>Seus diário de estudo</h2>
+ sec.innerHTML=`<h2>Seus commits de estudo</h2>
  <p class="suave">${total} atividades no último ano. Sequência atual: ${seq} ${seq===1?'dia':'dias'}.</p>
  <div class="commits">${quadros}</div>
- <p class="suave" id="dia" aria-live="polite">${at[iso(hoje)]?'Toque em um quadrado para ver o dia.':'Estude e acompanhe seu progresso diariamente.'}</p>
+ <p class="suave" id="dia" aria-live="polite">${at[iso(hoje)]?'Toque em um quadrado para ver o dia.':'Estude hoje para pintar o quadrado de hoje.'}</p>
  <div class="legenda">Menos ${[0,1,2,3,4].map(n=>`<i class="q n${n}"></i>`).join('')} Mais</div>`;
  document.getElementById('commits').append(sec);
  const g=sec.querySelector('.commits');g.scrollLeft=g.scrollWidth;

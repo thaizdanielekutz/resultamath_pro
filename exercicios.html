@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercícios | Resultamath</title><link rel="stylesheet" href="estilo.css"><link rel="icon" type="image/png" href="imagens/letra-r.png">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Exercícios | Resultamath</title><link rel="stylesheet" href="estilo.css"><link rel="icon" type="image/png" href="imagens/letra-r.png">
 <style>.questao>.opcao{margin:0;background:#fff;border-radius:8px!important;min-height:48px}.questao>.opcao:disabled{opacity:1}.questao>.certa{background:#effaf4!important;border-color:#1f9d6b!important}.questao>.errada{background:#fff4f4!important;border-color:#c34c4c!important}.questao h2{margin:8px 0}</style>
 </head><body><script src="dados.js"></script><script src="app.js"></script><script>
 const m=pagina('exercicios'),P=new URLSearchParams(location.search),mod=P.get('modulo'),qid=P.get('q'),L=QUESTOES.filter(q=>qid?q.id===qid:(!mod||q.modulo===mod)),mods=[...new Set(QUESTOES.map(q=>q.modulo))];let i=0;
