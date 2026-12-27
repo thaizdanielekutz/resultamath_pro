@@ -93,108 +93,99 @@
     }
 }
 </style>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Caderno de erros | Resultamath</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="icon" type="image/png" href="imagens/letra-r.png">
 </head>
-
 <body>
+
 <script src="dados.js"></script>
 <script src="app.js"></script>
+
 <script>
 const m = pagina('erros');
 
-const L = (S.erros || [])
-    .map(id => QUESTOES.find(q => q.id === id))
-    .filter(Boolean);
+const L = S.erros
+  .map(id => QUESTOES.find(q => q.id === id))
+  .filter(Boolean);
 
-function renderErros() {
-    m.innerHTML = `
-    <span class="tag">REVISÃO INTELIGENTE</span>
-    <h1 style="margin-top:8px">Caderno de erros</h1>
+m.innerHTML = `
+  <span class="tag">REVISÃO INTELIGENTE</span>
+
+  <h1 style="margin-top:8px">Caderno de erros</h1>
+
+  <p class="muted">
+    Use seus erros como guia para aprender e consolidar o conteúdo.
+  </p>
+
+  <div class="repo" style="margin-top:22px">
+    <div class="selo">REVISÃO</div>
+    <h2>Aprenda com seus erros</h2>
     <p class="muted">
-        Use seus erros como guia para aprender e consolidar o conteúdo.
+      Aqui ficam registradas as questões que você respondeu incorretamente.
+      Revise a resolução e tente novamente para fortalecer seu aprendizado.
     </p>
+  </div>
 
-    <div class="erros-resumo">
-        <article class="repo">
-            <small class="muted">Questões registradas</small>
-            <strong class="erros-numero">${L.length}</strong>
-        </article>
+  ${
+    L.length
+      ? L.map(q => `
+        <div class="repo" style="margin-top:14px">
 
-        <article class="repo">
-            <small class="muted">Questões para revisar</small>
-            <strong class="erros-numero">${L.length}</strong>
-        </article>
-    </div>
+          <span class="tag">${q.modulo || 'Questão'}</span>
 
-    <h2 style="margin:22px 0 14px">Suas questões</h2>
+          <h2 style="margin-top:12px">${q.enunciado}</h2>
 
-    ${
-        L.length
-        ? L.map((q,i) => {
-            const resposta = q.alts?.[q.certa] ?? '';
-            const video = S.videosQuestoes?.[q.id] ||
-                          q.videoResolucao ||
-                          q.video ||
-                          '';
+          <p>
+            <b class="ok">
+              Resposta correta: ${q.alts[q.certa]}
+            </b>
+          </p>
 
-            return `
-            <article class="repo erro-card">
+          ${
+            q.resolucao
+              ? `<p class="muted">${q.resolucao}</p>`
+              : ''
+          }
 
-                <div>
-                    <span class="selo">
-                        Questão ${i+1}
-                    </span>
-                    ${q.modulo ? `<span class="muted">${q.modulo}</span>` : ''}
-                </div>
+          ${
+            (S.videosQuestoes[q.id] || q.videoResolucao || q.video)
+              ? `
+                <h3>Resolução em vídeo</h3>
+                ${player(
+                  S.videosQuestoes[q.id] || q.videoResolucao || q.video,
+                  'Resolução da questão'
+                )}
+              `
+              : ''
+          }
 
-                <h2>${q.enunciado}</h2>
+          <a class="btn sec" href="exercicios.html?q=${q.id}">
+            Refazer questão
+          </a>
 
-                <div class="erro-gabarito">
-                    <b>✓ Resposta correta:</b><br>
-                    ${resposta}
-                </div>
-
-                <div class="erro-explicacao">
-                    <h3>Resolução comentada</h3>
-                    <p>${q.resolucao || 'A resolução comentada será adicionada em breve.'}</p>
-                </div>
-
-                ${
-                    video
-                    ? `
-                    <h3 style="margin:16px 0 10px">Resolução em vídeo</h3>
-                    ${player(video,'Resolução da questão')}
-                    `
-                    : ''
-                }
-
-                <div class="erro-acoes">
-                    <a class="btn sec"
-                       href="exercicios.html?q=${encodeURIComponent(q.id)}">
-                        ↻ Refazer questão
-                    </a>
-                </div>
-
-            </article>
-            `;
-        }).join('')
-        : `
-        <article class="repo erro-vazio">
-            <div class="icone">✓</div>
-            <h2>Nenhum erro por aqui!</h2>
-            <p class="muted">
-                Questões respondidas incorretamente aparecerão nesta área.
-                Continue praticando para acompanhar sua evolução.
-            </p>
-            <a class="btn" href="exercicios.html">
-                Fazer exercícios →
-            </a>
-        </article>
-        `
-    }
-    `;
-}
-
-renderErros();
+        </div>
+      `).join('')
+      : `
+        <div class="repo destaque" style="margin-top:22px">
+          <div class="selo">TUDO CERTO</div>
+          <h2>Nenhum erro por aqui!</h2>
+          <p class="muted">
+            Questões respondidas incorretamente aparecerão nesta área.
+          </p>
+          <a class="btn" href="exercicios.html">
+            Fazer exercícios
+          </a>
+        </div>
+      `
+  }
+`;
 </script>
+
 </body>
 </html>
