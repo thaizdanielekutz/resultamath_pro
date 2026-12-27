@@ -9,62 +9,61 @@
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
 
 <style>
+.erros-hero {
+    margin: 18px 0 24px;
+}
+
+.erros-hero h1 {
+    margin: 8px 0;
+}
+
 .erros-resumo {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 12px;
-    margin: 20px 0;
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
 .erros-resumo .repo {
-    margin: 0;
+    min-width: 0;
 }
 
 .erros-numero {
-    font-size: 25px;
+    font-size: 27px;
     font-weight: 800;
-    display: block;
-    margin-top: 8px;
+    color: #069eda;
+    margin: 8px 0 3px;
 }
 
 .erro-card {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .erro-card h2 {
-    font-size: 17px;
-    line-height: 1.6;
-    margin: 10px 0 16px;
+    margin: 12px 0;
+    line-height: 1.5;
 }
 
-.erro-gabarito {
+.erro-resposta {
     background: #effaf4;
     border: 1px solid #ccebd9;
-    color: #187747;
-    border-radius: 8px;
-    padding: 12px;
-    margin: 12px 0;
-    line-height: 1.6;
+    border-radius: 9px;
+    padding: 13px;
+    margin: 15px 0;
+    color: #18794e;
+    line-height: 1.5;
 }
 
-.erro-explicacao {
-    background: var(--soft,#f7f9fa);
-    border-radius: 8px;
-    padding: 14px;
-    margin: 12px 0;
+.erro-resolucao {
+    margin: 15px 0;
     line-height: 1.7;
-}
-
-.erro-explicacao h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
 }
 
 .erro-acoes {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
-    margin-top: 15px;
+    margin-top: 17px;
 }
 
 .erro-vazio {
@@ -72,19 +71,23 @@
     padding: 30px 20px;
 }
 
-.erro-vazio .icone {
-    font-size: 34px;
-    color: #069eda;
-    margin-bottom: 10px;
+.erro-vazio .selo {
+    display: inline-block;
+    margin-bottom: 12px;
 }
 
-@media(max-width:600px) {
+@media(max-width:650px) {
     .erros-resumo {
-        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
     }
 
-    .erros-resumo .repo {
-        padding: 13px;
+    .erros-numero {
+        font-size: 23px;
+    }
+
+    .erro-acoes {
+        flex-direction: column;
     }
 
     .erro-acoes .btn {
@@ -93,15 +96,8 @@
     }
 }
 </style>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Caderno de erros | Resultamath</title>
-  <link rel="stylesheet" href="estilo.css">
-  <link rel="icon" type="image/png" href="imagens/letra-r.png">
 </head>
+
 <body>
 
 <script src="dados.js"></script>
@@ -111,81 +107,102 @@
 const m = pagina('erros');
 
 const L = S.erros
-  .map(id => QUESTOES.find(q => q.id === id))
-  .filter(Boolean);
+    .map(id => QUESTOES.find(q => q.id === id))
+    .filter(Boolean);
 
 m.innerHTML = `
-  <span class="tag">REVISÃO INTELIGENTE</span>
 
-  <h1 style="margin-top:8px">Caderno de erros</h1>
-
-  <p class="muted">
-    Use seus erros como guia para aprender e consolidar o conteúdo.
-  </p>
-
-  <div class="repo" style="margin-top:22px">
-    <div class="selo">REVISÃO</div>
-    <h2>Aprenda com seus erros</h2>
+<div class="erros-hero">
+    <span class="tag">REVISÃO INTELIGENTE</span>
+    <h1>Caderno de erros</h1>
     <p class="muted">
-      Aqui ficam registradas as questões que você respondeu incorretamente.
-      Revise a resolução e tente novamente para fortalecer seu aprendizado.
+        Transforme cada erro em uma oportunidade de aprendizado.
+        Revise, compreenda e tente novamente.
     </p>
-  </div>
+</div>
 
-  ${
+<div class="erros-resumo">
+
+    <div class="repo">
+        <span class="tag">QUESTÕES</span>
+        <div class="erros-numero">${L.length}</div>
+        <p class="muted">Erros registrados</p>
+    </div>
+
+    <div class="repo">
+        <span class="tag">OBJETIVO</span>
+        <div class="erros-numero">01</div>
+        <p class="muted">Aprender com cada erro</p>
+    </div>
+
+</div>
+
+${
     L.length
-      ? L.map(q => `
-        <div class="repo" style="margin-top:14px">
+    ? L.map((q,i) => `
+        <div class="repo erro-card">
 
-          <span class="tag">${q.modulo || 'Questão'}</span>
+            <span class="tag">${q.modulo || 'Questão'}</span>
 
-          <h2 style="margin-top:12px">${q.enunciado}</h2>
+            <h2>${q.enunciado}</h2>
 
-          <p>
-            <b class="ok">
-              Resposta correta: ${q.alts[q.certa]}
-            </b>
-          </p>
+            <div class="erro-resposta">
+                <strong>Resposta correta</strong>
+                <p style="margin:5px 0 0">
+                    ${q.alts[q.certa]}
+                </p>
+            </div>
 
-          ${
-            q.resolucao
-              ? `<p class="muted">${q.resolucao}</p>`
-              : ''
-          }
+            ${
+                q.resolucao
+                ? `
+                    <div class="erro-resolucao">
+                        <strong>Entenda a resolução</strong>
+                        <p>${q.resolucao}</p>
+                    </div>
+                `
+                : ''
+            }
 
-          ${
-            (S.videosQuestoes[q.id] || q.videoResolucao || q.video)
-              ? `
-                <h3>Resolução em vídeo</h3>
-                ${player(
-                  S.videosQuestoes[q.id] || q.videoResolucao || q.video,
-                  'Resolução da questão'
-                )}
-              `
-              : ''
-          }
+            ${
+                (S.videosQuestoes[q.id] || q.videoResolucao || q.video)
+                ? `
+                    <div style="margin-top:18px">
+                        <span class="tag">RESOLUÇÃO EM VÍDEO</span>
+                        ${player(
+                            S.videosQuestoes[q.id] || q.videoResolucao || q.video,
+                            'Resolução da questão'
+                        )}
+                    </div>
+                `
+                : ''
+            }
 
-          <a class="btn sec" href="exercicios.html?q=${q.id}">
-            Refazer questão
-          </a>
+            <div class="erro-acoes">
+                <a class="btn sec" href="exercicios.html?q=${q.id}">
+                    Refazer questão
+                </a>
+            </div>
 
         </div>
-      `).join('')
-      : `
-        <div class="repo destaque" style="margin-top:22px">
-          <div class="selo">TUDO CERTO</div>
-          <h2>Nenhum erro por aqui!</h2>
-          <p class="muted">
-            Questões respondidas incorretamente aparecerão nesta área.
-          </p>
-          <a class="btn" href="exercicios.html">
-            Fazer exercícios
-          </a>
+    `).join('')
+    : `
+        <div class="repo erro-vazio">
+            <span class="selo">TUDO EM DIA</span>
+            <h2>Nenhum erro por aqui!</h2>
+            <p class="muted">
+                As questões que você responder incorretamente
+                aparecerão neste espaço para revisão.
+            </p>
+            <a class="btn" href="exercicios.html">
+                Praticar exercícios
+            </a>
         </div>
-      `
-  }
+    `
+}
+
 `;
-</script>
 
+</script>
 </body>
 </html>
