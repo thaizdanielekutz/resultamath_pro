@@ -4,11 +4,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Plano de estudos | Resultamath</title>
+<title>Plano de estudos | ResultaMath</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="icon" type="image/png" href="imagens/letra-r.png">
 
+<style>
+.plano-hero {
+    margin: 18px 0 24px;
+}
+
+.plano-hero h1 {
+    margin: 8px 0;
+}
+
+.plano-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.plano-indicadores .repo {
+    min-width: 0;
+}
+
+.plano-numero {
+    font-size: 27px;
+    font-weight: 800;
+    color: #069eda;
+    margin: 8px 0 3px;
+}
+
+.plano-secao {
+    margin: 28px 0 15px;
+}
+
+.plano-modulo {
+    margin-bottom: 14px;
+}
+
+.plano-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.plano-topo h3 {
+    margin: 9px 0;
+    line-height: 1.4;
+}
+
+.plano-contador {
+    font-weight: 800;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.plano-barra {
+    height: 8px;
+    width: 100%;
+    background: var(--linha,#e5e7eb);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 10px;
+}
+
+.plano-barra-progresso {
+    height: 100%;
+    background: #069eda;
+    border-radius: 20px;
+    transition: width .3s ease;
+}
+
+.plano-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.plano-status {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.plano-revisao {
+    border-left: 4px solid #069eda;
+}
+
+@media(max-width:650px) {
+    .plano-indicadores {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .plano-numero {
+        font-size: 23px;
+    }
+
+    .plano-topo {
+        gap: 8px;
+    }
+
+    .plano-topo h3 {
+        font-size: 16px;
+    }
+
+    .plano-modulo .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <script src="dados.js"></script>
@@ -32,12 +143,13 @@ const MODULOS = [
 '10. Estatística e probabilidade'
 ];
 
-const META = 10;
 const questoes = typeof QUESTOES !== 'undefined' ? QUESTOES : [];
 const respostas = (typeof S !== 'undefined' && S.resp) ? S.resp : {};
 
 function progresso(modulo){
+
     const lista = questoes.filter(q => q.modulo === modulo);
+
     const feitas = lista.filter(q =>
         Object.prototype.hasOwnProperty.call(respostas,q.id)
     ).length;
@@ -49,68 +161,165 @@ function progresso(modulo){
         feitas,
         acertos,
         erros: feitas - acertos,
-        percentual: lista.length ? Math.round(feitas/lista.length*100) : 0
+        percentual: lista.length
+            ? Math.round(feitas / lista.length * 100)
+            : 0
     };
 }
 
-m.innerHTML = `
-<h1>Plano de estudos</h1>
-<p class="suave">
-Uma trilha organizada para estudar os 10 módulos da matemática.
-</p>
+const dados = MODULOS.map(modulo => progresso(modulo));
 
-<div class="grade">
-    <div class="cartao">
-        <span class="suave">Módulos</span>
-        <h2>10</h2>
-    </div>
-    <div class="cartao">
-        <span class="suave">Questões</span>
-        <h2>${questoes.length}</h2>
-    </div>
-    <div class="cartao">
-        <span class="suave">Meta por módulo</span>
-        <h2>${META}</h2>
-    </div>
+const totalQuestoes = questoes.length;
+const totalFeitas = dados.reduce((s,p) => s + p.feitas,0);
+const totalAcertos = dados.reduce((s,p) => s + p.acertos,0);
+const totalErros = dados.reduce((s,p) => s + p.erros,0);
+const percentualGeral = totalQuestoes
+    ? Math.round(totalFeitas / totalQuestoes * 100)
+    : 0;
+
+const concluidos = dados.filter(p =>
+    p.total > 0 && p.feitas >= p.total
+).length;
+
+m.innerHTML = `
+
+<div class="plano-hero">
+    <span class="tag">ORGANIZAÇÃO E EVOLUÇÃO</span>
+    <h1>Plano de estudos</h1>
+    <p class="muted">
+        Uma trilha estruturada para organizar seus estudos,
+        acompanhar seu progresso e avançar na matemática.
+    </p>
 </div>
 
-<h2 style="margin-top:28px">Sua trilha de estudos</h2>
-<p class="suave">Complete os exercícios de cada módulo antes de avançar.</p>
+<div class="repo" style="margin-bottom:18px">
+    <div class="plano-topo">
+        <div>
+            <span class="tag">PROGRESSO GERAL</span>
+            <h2 style="margin:10px 0 4px">
+                Sua evolução
+            </h2>
+        </div>
+        <strong style="color:#069eda;font-size:22px">
+            ${percentualGeral}%
+        </strong>
+    </div>
+
+    <div class="plano-barra">
+        <div class="plano-barra-progresso"
+             style="width:${percentualGeral}%"></div>
+    </div>
+
+    <p class="muted">
+        ${totalFeitas} de ${totalQuestoes} questões respondidas.
+    </p>
+</div>
+
+<div class="plano-indicadores">
+
+    <div class="repo">
+        <span class="tag">MÓDULOS</span>
+        <div class="plano-numero">${concluidos}/10</div>
+        <p class="muted">Concluídos</p>
+    </div>
+
+    <div class="repo">
+        <span class="tag">ACERTOS</span>
+        <div class="plano-numero">${totalAcertos}</div>
+        <p class="muted">Respostas corretas</p>
+    </div>
+
+    <div class="repo">
+        <span class="tag">ERROS</span>
+        <div class="plano-numero">${totalErros}</div>
+        <p class="muted">Para revisar</p>
+    </div>
+
+</div>
+
+<div class="plano-secao">
+    <span class="tag">SUA JORNADA</span>
+    <h2 style="margin:9px 0 5px">Trilha de estudos</h2>
+    <p class="muted">
+        Estude cada módulo, acompanhe seu desempenho
+        e avance gradualmente.
+    </p>
+</div>
 
 ${MODULOS.map((modulo,i)=>{
-    const p = progresso(modulo);
-    const concluido = p.feitas >= p.total && p.total > 0;
+
+    const p = dados[i];
+
+    const concluido = p.total > 0 && p.feitas >= p.total;
+
+    const semQuestoes = p.total === 0;
+
+    const status = semQuestoes
+        ? 'AGUARDANDO QUESTÕES'
+        : concluido
+            ? 'MÓDULO CONCLUÍDO'
+            : p.feitas > 0
+                ? 'EM ANDAMENTO'
+                : 'NÃO INICIADO';
 
     return `
-    <section class="cartao" style="margin-bottom:14px">
-        <div class="linha" style="justify-content:space-between">
+    <section class="repo plano-modulo">
+
+        <div class="plano-topo">
             <div>
                 <span class="tag">MÓDULO ${i+1}</span>
-                <h3 style="margin:8px 0">${modulo.replace(/^\\d+\\. /,'')}</h3>
+                <h3>${modulo.replace(/^\\d+\\. /,'')}</h3>
             </div>
-            <strong>${p.feitas}/${p.total}</strong>
+
+            <span class="plano-contador">
+                ${p.feitas}/${p.total}
+            </span>
         </div>
 
-        <div style="height:8px;background:var(--linha,#e5e7eb);border-radius:20px;overflow:hidden;margin:14px 0">
-            <div style="height:100%;width:${p.percentual}%;background:#069eda;border-radius:20px"></div>
+        <div class="plano-barra">
+            <div class="plano-barra-progresso"
+                 style="width:${p.percentual}%">
+            </div>
         </div>
 
-        <p class="suave">
-            ${p.acertos} acertos · ${p.erros} erros · ${p.percentual}% concluído
+        <div class="plano-detalhes muted">
+            <span>${p.percentual}% concluído</span>
+            <span>${p.acertos} acertos</span>
+            <span>${p.erros} erros</span>
+        </div>
+
+        <p class="plano-status ${concluido ? 'ok' : 'muted'}">
+            ${status}
         </p>
 
         <a class="btn ${concluido ? 'sec' : ''}"
            href="exercicios.html?modulo=${encodeURIComponent(modulo)}">
-           ${concluido ? 'Revisar módulo' : 'Estudar módulo'}
+            ${concluido ? 'Revisar módulo' : 'Estudar módulo'}
         </a>
-    </section>`;
+
+    </section>
+    `;
 }).join('')}
 
-<div class="cartao" style="margin-top:24px">
-    <h3>Revisão</h3>
-    <p class="suave">Retome as questões que errou e revise os conteúdos estudados.</p>
-    <a class="btn sec" href="erros.html">Acessar caderno de erros</a>
+<div class="repo plano-revisao" style="margin-top:25px">
+
+    <span class="tag">REVISÃO INTELIGENTE</span>
+
+    <h2 style="margin:12px 0 8px">
+        Reforce seus conhecimentos
+    </h2>
+
+    <p class="muted">
+        Retome as questões que você errou, compreenda
+        as resoluções e fortaleça os conteúdos estudados.
+    </p>
+
+    <a class="btn sec" href="erros.html">
+        Acessar caderno de erros
+    </a>
+
 </div>
+
 `;
 
 })();
